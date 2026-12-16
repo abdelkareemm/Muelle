@@ -179,6 +179,7 @@ export interface Config {
   menuBar: boolean;
   desktopControlCenter: boolean;
   desktopWindowManagement: boolean;
+  desktopHotCorner: boolean;
   menuBarAutoHide: boolean;
   menuBarSmartHide?: boolean;
   aiUsage: boolean;

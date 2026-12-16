@@ -1,4 +1,6 @@
 {
+  "desktopHotCorner": "Show desktop hot corner",
+  "desktopHotCornerHint": "Hover in the bottom-right corner for 700 ms; disabled in fullscreen.",
   "desktopWindowManagement": "Window management",
   "desktopWindowManagementHint": "Adds window tiling and positioning to the system menu.",
   "desktopControlCenter": "Пункт управления",

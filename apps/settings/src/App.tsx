@@ -999,6 +999,10 @@ export function App() {
                   <Toggle label={t.desktopWindowManagement} checked={config.desktopWindowManagement ?? false}
                     onChange={(desktopWindowManagement) => update({ desktopWindowManagement })} />
                 </Row>
+                <Row label={t.desktopHotCorner} hint={t.desktopHotCornerHint}>
+                  <Toggle label={t.desktopHotCorner} checked={config.desktopHotCorner ?? false}
+                    onChange={(desktopHotCorner) => update({ desktopHotCorner })} />
+                </Row>
                 <SubRow label={t.menuBarHidingMode} stacked open={config.menuBar}>
                   <VisualChoices<DockHidingMode>
                     label={t.menuBarHidingMode}

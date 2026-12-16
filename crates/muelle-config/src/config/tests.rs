@@ -667,3 +667,16 @@ fn window_management_is_opt_in_and_persists() -> Result<(), serde_json::Error> {
     );
     Ok(())
 }
+
+#[test]
+fn desktop_hot_corner_is_opt_in_and_persists() -> Result<(), serde_json::Error> {
+    assert!(!Config::default().desktop_hot_corner);
+    assert!(!serde_json::from_str::<Config>("{}")?.desktop_hot_corner);
+    let chosen: Config = serde_json::from_str(r#"{"desktopHotCorner":true}"#)?;
+    assert!(chosen.desktop_hot_corner);
+    assert_eq!(
+        serde_json::from_str::<Config>(&serde_json::to_string(&chosen)?)?,
+        chosen
+    );
+    Ok(())
+}
