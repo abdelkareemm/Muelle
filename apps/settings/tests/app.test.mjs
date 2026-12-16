@@ -494,6 +494,7 @@ test("retired Windows status-item overrides expose no controls and create no sav
     try {
       const controls = [...elements(view.body())].filter((node) => "checked" in node.props);
       assert.deepEqual(controls.map((node) => node.props.label), [texts[language].menuBarShow,
+      texts[language].desktopControlCenter, texts[language].desktopWindowManagement, texts[language].desktopHotCorner,
       texts[language].menuBarMusic, texts[language].aiUsage,
       texts[language].accessoryBattery, texts[language].menuBarSystemMonitor,
       texts[language].menuBarNotifications, texts[language].menuBarAllDisplays,
