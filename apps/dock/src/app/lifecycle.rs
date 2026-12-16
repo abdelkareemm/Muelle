@@ -525,6 +525,7 @@ pub fn run() -> Result<()> {
         // after an unlock (see `on_session_change`).
         app.arm_welcome();
         let _ = WTSRegisterSessionNotification(input, NOTIFY_FOR_THIS_SESSION);
+        crate::desktop_shortcuts::sync(input, &app.config);
         APP.set(Some(app));
     }
 
@@ -535,6 +536,7 @@ pub fn run() -> Result<()> {
         startup.elapsed().as_millis()
     ));
     message_loop();
+    crate::desktop_shortcuts::stop();
     muelle_shell::screen::release_capture_cache();
     // The taskbar's overlay calls go back to Explorer.
     crate::overlays::stop();

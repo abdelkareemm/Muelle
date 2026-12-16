@@ -821,6 +821,40 @@ pub(super) unsafe extern "system" fn wndproc(
     l: LPARAM,
 ) -> LRESULT {
     match msg {
+        super::desktop_stacks::READY => { super::desktop_stacks::ready(); }
+        0x0312 if w.0 == crate::desktop_shortcuts::CONTROL_CENTER => {
+            let mut request = None;
+            with_app("Control Center shortcut", |app| {
+                if app.menu_open
+                    || !app.config.desktop_experience
+                    || !app.config.desktop_control_center
+                    || crate::recovery::desktop_expansion_disabled()
+                {
+                    return Ok(());
+                }
+                app.close_preview();
+                app.close_group_view();
+                app.close_folder_stack();
+                let mut anchor = POINT::default();
+                // SAFETY: A valid stack point receives physical desktop coordinates.
+                unsafe {
+                    windows::Win32::UI::WindowsAndMessaging::GetCursorPos(&mut anchor)?;
+                }
+                app.menu_open = true;
+                request = Some((app.gfx.clone(), anchor));
+                Ok(())
+            });
+            if let Some((gfx, anchor)) = request {
+                super::status_menus::control_center(
+                    &gfx,
+                    hwnd,
+                    anchor,
+                    crate::appearance::menu_bar(),
+                );
+                with_app("Control Center shortcut closed", App::after_menu);
+            }
+        }
+
         WM_TIMER if w.0 == super::backdrops::STARTUP_TIMER => {
             with_app(
                 "recuperación inicial del cristal",
@@ -1205,6 +1239,7 @@ pub(super) unsafe extern "system" fn wndproc(
             });
         }
         WM_DESTROY => {
+            crate::desktop_shortcuts::stop();
             with_app("cierre del dock", |app| {
                 if let Some(bar) = &app.menubar {
                     bar.stop_local_music();

@@ -185,6 +185,7 @@ impl App {
             taskbar_pins: self.config.taskbar_pins.clone(),
             ..saved
         };
+        crate::desktop_shortcuts::sync(super::lifecycle::main_window(), &config);
         if config == self.config {
             return Ok(());
         }

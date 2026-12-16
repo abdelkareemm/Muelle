@@ -20,6 +20,7 @@ mod bluetooth;
 mod claude;
 mod clock;
 mod desktop_corner;
+mod desktop_shortcuts;
 mod drop;
 mod edge_watch;
 mod flight;
