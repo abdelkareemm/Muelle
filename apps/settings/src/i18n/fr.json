@@ -1,4 +1,6 @@
 {
+  "desktopNotificationCenter": "Notification Center",
+  "desktopNotificationCenterHint": "Adds notification access and the native Windows fallback to the system menu.",
   "desktopHotCorner": "Show desktop hot corner",
   "desktopHotCornerHint": "Hover in the bottom-right corner for 700 ms; disabled in fullscreen.",
   "desktopWindowManagement": "Window management",

@@ -132,6 +132,7 @@ pub struct Config {
     pub desktop_control_center: bool,
     pub desktop_window_management: bool,
     pub desktop_hot_corner: bool,
+    pub desktop_notification_center: bool,
     /// Keep the menu bar off screen until the pointer touches the top edge.
     pub menu_bar_auto_hide: bool,
     /// Intelligent hiding of the menu bar, as the dock's (issue #61): it
@@ -561,6 +562,7 @@ impl Default for Config {
             desktop_control_center: false,
             desktop_window_management: false,
             desktop_hot_corner: false,
+            desktop_notification_center: false,
             menu_bar_auto_hide: false,
             menu_bar_smart_hide: false,
             ai_usage: true,

@@ -1003,6 +1003,10 @@ export function App() {
                   <Toggle label={t.desktopHotCorner} checked={config.desktopHotCorner ?? false}
                     onChange={(desktopHotCorner) => update({ desktopHotCorner })} />
                 </Row>
+                <Row label={t.desktopNotificationCenter} hint={t.desktopNotificationCenterHint}>
+                  <Toggle label={t.desktopNotificationCenter} checked={config.desktopNotificationCenter ?? false}
+                    onChange={(desktopNotificationCenter) => update({ desktopNotificationCenter })} />
+                </Row>
                 <SubRow label={t.menuBarHidingMode} stacked open={config.menuBar}>
                   <VisualChoices<DockHidingMode>
                     label={t.menuBarHidingMode}

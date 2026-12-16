@@ -180,6 +180,7 @@ export interface Config {
   desktopControlCenter: boolean;
   desktopWindowManagement: boolean;
   desktopHotCorner: boolean;
+  desktopNotificationCenter: boolean;
   menuBarAutoHide: boolean;
   menuBarSmartHide?: boolean;
   aiUsage: boolean;
