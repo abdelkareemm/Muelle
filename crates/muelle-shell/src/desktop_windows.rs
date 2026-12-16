@@ -122,6 +122,47 @@ pub fn place(
 mod tests {
     use super::*;
     #[test]
+    fn invalid_window_reports_invalid_handle() {
+        let error = place(
+            windows::Win32::Foundation::HWND::default(),
+            Placement::Left,
+            8,
+        )
+        .expect_err("a missing target cannot be placed");
+        assert_eq!(error.code().0 as u32, 0x80070006);
+    }
+
+    #[test]
+    fn tiny_work_areas_keep_every_tile_inside_monitor() {
+        for width in 1..6 {
+            for height in 1..6 {
+                let work = RECT {
+                    left: -10,
+                    top: -10,
+                    right: -10 + width,
+                    bottom: -10 + height,
+                };
+                for placement in [
+                    Placement::Left,
+                    Placement::Right,
+                    Placement::Top,
+                    Placement::Bottom,
+                    Placement::TopLeft,
+                    Placement::TopRight,
+                    Placement::BottomLeft,
+                    Placement::BottomRight,
+                    Placement::Center,
+                ] {
+                    let result = rectangle(work, work, placement, 128);
+                    assert!(result.left >= work.left && result.top >= work.top);
+                    assert!(result.right <= work.right && result.bottom <= work.bottom);
+                    assert!(result.right > result.left && result.bottom > result.top);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn negative_monitor_coordinates_and_gap() {
         let work = RECT {
             left: -1920,
