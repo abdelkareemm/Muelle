@@ -180,6 +180,8 @@ export interface Config {
   desktopExperience: boolean;
   desktopControlCenter: boolean;
   desktopWindowManagement: boolean;
+  desktopWindowGap: number;
+  desktopAppSwitcher: boolean;
   desktopHotCorner: boolean;
   desktopNotificationCenter: boolean;
   menuBarAutoHide: boolean;

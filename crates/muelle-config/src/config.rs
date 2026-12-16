@@ -132,6 +132,8 @@ pub struct Config {
     pub desktop_experience: bool,
     pub desktop_control_center: bool,
     pub desktop_window_management: bool,
+    pub desktop_window_gap: u32,
+    pub desktop_app_switcher: bool,
     pub desktop_hot_corner: bool,
     pub desktop_notification_center: bool,
     /// Keep the menu bar off screen until the pointer touches the top edge.
@@ -372,6 +374,7 @@ impl Config {
     /// Brings out-of-range values (a hand-edited file) back into range.
     #[must_use]
     pub fn sanitized(mut self) -> Self {
+        self.desktop_window_gap = self.desktop_window_gap.min(128);
         self.icon_size = self.icon_size.clamp(ICON_SIZE_RANGE.0, ICON_SIZE_RANGE.1);
         self.icon_tile_scale = self
             .icon_tile_scale
@@ -563,6 +566,8 @@ impl Default for Config {
             desktop_experience: false,
             desktop_control_center: false,
             desktop_window_management: false,
+            desktop_window_gap: 8,
+            desktop_app_switcher: false,
             desktop_hot_corner: false,
             desktop_notification_center: false,
             menu_bar_auto_hide: false,

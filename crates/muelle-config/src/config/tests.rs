@@ -707,3 +707,21 @@ fn desktop_master_is_opt_in_and_preserves_independent_choices() -> Result<(), se
     );
     Ok(())
 }
+
+#[test]
+fn desktop_window_gap_validates_and_switcher_is_opt_in() -> Result<(), serde_json::Error> {
+    assert_eq!(Config::default().desktop_window_gap, 8);
+    assert!(!Config::default().desktop_app_switcher);
+    let chosen: Config =
+        serde_json::from_str(r#"{"desktopWindowGap":999,"desktopAppSwitcher":true}"#)?;
+    let chosen = chosen.sanitized();
+    assert_eq!(chosen.desktop_window_gap, 128);
+    assert!(chosen.desktop_app_switcher);
+    assert_eq!(
+        serde_json::from_str::<Config>(&serde_json::to_string(&chosen)?)?,
+        chosen
+    );
+    assert!(serde_json::from_str::<Config>(r#"{"desktopWindowGap":-1}"#).is_err());
+    assert!(serde_json::from_str::<Config>(r#"{"desktopWindowGap":"wide"}"#).is_err());
+    Ok(())
+}

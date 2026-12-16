@@ -1,4 +1,7 @@
 {
+  "desktopWindowGap": "Window layout gap",
+  "desktopAppSwitcher": "Application switcher",
+  "desktopAppSwitcherHint": "Adds application switching to the system menu; preserves native Alt+Tab.",
   "desktopExperience": "데스크톱 환경",
   "desktopExperienceHint": "아래 선택 모듈을 활성화합니다. 끄더라도 설정은 유지됩니다.",
   "desktopNotificationCenter": "알림 센터",

@@ -1,4 +1,7 @@
 {
+  "desktopWindowGap": "Window layout gap",
+  "desktopAppSwitcher": "Application switcher",
+  "desktopAppSwitcherHint": "Adds application switching to the system menu; preserves native Alt+Tab.",
   "desktopExperience": "تجربة سطح المكتب",
   "desktopExperienceHint": "فعّل الوحدات الاختيارية أدناه. إيقافها يحفظ التفضيلات.",
   "desktopNotificationCenter": "مركز الإشعارات",

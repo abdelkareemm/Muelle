@@ -1003,6 +1003,14 @@ export function App() {
                   <Toggle label={t.desktopWindowManagement} checked={config.desktopWindowManagement ?? false}
                     onChange={(desktopWindowManagement) => update({ desktopWindowManagement })} />
                 </Row>
+                <SubRow label={t.desktopWindowGap} open={config.desktopWindowManagement ?? false}>
+                  <Slider label={t.desktopWindowGap} value={config.desktopWindowGap ?? 8} min={0} max={128}
+                    onChange={(desktopWindowGap) => update({ desktopWindowGap })} />
+                </SubRow>
+                <Row label={t.desktopAppSwitcher} hint={t.desktopAppSwitcherHint}>
+                  <Toggle label={t.desktopAppSwitcher} checked={config.desktopAppSwitcher ?? false}
+                    onChange={(desktopAppSwitcher) => update({ desktopAppSwitcher })} />
+                </Row>
                 <Row label={t.desktopHotCorner} hint={t.desktopHotCornerHint}>
                   <Toggle label={t.desktopHotCorner} checked={config.desktopHotCorner ?? false}
                     onChange={(desktopHotCorner) => update({ desktopHotCorner })} />
