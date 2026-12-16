@@ -83,6 +83,7 @@ pub(crate) struct Request {
     front: isize,
     control_center: bool,
     window_management: bool,
+    window_gap: u32,
     notification_center: bool,
 }
 
@@ -274,6 +275,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
         front,
         control_center,
         window_management,
+        window_gap,
         notification_center,
     } = request;
     let below = |items: &[MenuItem]| match spring {
@@ -347,7 +349,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
                 .collect();
             if let Some(index) = below(&rows).and_then(|id| id.checked_sub(1))
                 && let Some((_, placement)) = choices.get(index as usize)
-                && desktop_windows::place(HWND(front as *mut _), *placement, 8).is_err()
+                && desktop_windows::place(HWND(front as *mut _), *placement, window_gap).is_err()
             {
                 shell_work::notify_not_started();
             }
@@ -448,6 +450,7 @@ impl App {
             control_center: self.config.desktop_control_center
                 && self.config.desktop_experience
                 && !crate::recovery::desktop_expansion_disabled(),
+            window_gap: self.config.desktop_window_gap,
             window_management: self.config.desktop_window_management
                 && self.config.desktop_experience
                 && !crate::recovery::desktop_expansion_disabled(),
