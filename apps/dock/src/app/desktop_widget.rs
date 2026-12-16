@@ -1,12 +1,12 @@
 //! Optional independent clock card using the Dock's existing native surface.
-use super::{App, Outside, preferences::save_settings};
+use super::{App, Outside};
 use crate::weather::{Card, Key, Placement, event};
 use anyhow::Result;
 use windows::Win32::{
     Foundation::{HWND, POINT, RECT},
     UI::WindowsAndMessaging::{
-        GetCursorPos, HWND_BOTTOM, KillTimer, SWP_NOACTIVATE, SWP_NOMOVE, SWP_NOSIZE, SetTimer,
-        SetWindowPos,
+        GetCursorPos, GetForegroundWindow, HWND_NOTOPMOST, KillTimer, SWP_NOACTIVATE, SWP_NOMOVE,
+        SWP_NOSIZE, SetTimer, SetWindowPos,
     },
 };
 pub(super) const TIMER: usize = 0xDCC1;
@@ -69,6 +69,11 @@ impl App {
             temperature_unit: self.config.weather_temperature_unit,
             style: muelle_config::WeatherStyle::Glass,
         };
+        let changed = self
+            .desktop_widget
+            .card
+            .as_ref()
+            .is_none_or(|card| card.key != key);
         let result = match self.desktop_widget.card.as_mut() {
             Some(card) if card.key == key => Ok(()),
             Some(card) => card.update(&self.gfx, key, &crate::clock::Face::now(false)),
@@ -78,18 +83,32 @@ impl App {
         if result.is_err() {
             self.desktop_widget.card = None;
         }
-        if let Some(card) = &self.desktop_widget.card {
+        if let Some(card) = &self.desktop_widget.card
+            && changed
+        {
             // Keep ordinary application windows above the widget.
             unsafe {
                 let _ = SetWindowPos(
                     card.hwnd(),
-                    Some(HWND_BOTTOM),
+                    Some(HWND_NOTOPMOST),
                     0,
                     0,
                     0,
                     0,
                     SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE,
                 );
+                let front = GetForegroundWindow();
+                if !front.0.is_null() && front != card.hwnd() {
+                    let _ = SetWindowPos(
+                        card.hwnd(),
+                        Some(front),
+                        0,
+                        0,
+                        0,
+                        0,
+                        SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE,
+                    );
+                }
             }
         }
         let millis = std::time::SystemTime::now()
@@ -133,7 +152,13 @@ impl App {
             }
             event::DROP => {
                 self.desktop_widget.drag = None;
-                save_settings(&self.roster, &self.config);
+                let (x, y) = (self.config.desktop_clock_x, self.config.desktop_clock_y);
+                muelle_config::update(&muelle_config::default_path(), |saved| {
+                    let mut saved = saved.unwrap_or_else(|| self.config.clone());
+                    saved.desktop_clock_x = x;
+                    saved.desktop_clock_y = y;
+                    Ok(saved)
+                })?;
             }
             event::DRAG_CANCEL => {
                 self.desktop_widget.drag = None;
