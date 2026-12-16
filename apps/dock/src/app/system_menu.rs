@@ -52,6 +52,7 @@ const SHUT_DOWN: u32 = 11;
 const CONTROL_CENTER: u32 = 12;
 const WINDOW_LAYOUT: u32 = 13;
 const NOTIFICATION_CENTER: u32 = 14;
+const APP_SWITCHER: u32 = 15;
 const FIRST_APP: u32 = 100;
 /// Icon pixels asked for; the menu scales them to its rows.
 const ICON_PIXELS: u32 = 32;
@@ -85,6 +86,7 @@ pub(crate) struct Request {
     window_management: bool,
     window_gap: u32,
     notification_center: bool,
+    app_switcher: bool,
 }
 
 /// Something that ends what the user is doing, or pauses it.
@@ -277,6 +279,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
         window_management,
         window_gap,
         notification_center,
+        app_switcher,
     } = request;
     let below = |items: &[MenuItem]| match spring {
         Some(origin) => menu::show_springing(&gfx, owner, items, anchor, look, origin),
@@ -306,7 +309,12 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
             MenuItem::action(NOTIFICATION_CENTER, text().desktop_notifications[0]),
         );
     }
+    if app_switcher {
+        items.insert(4, MenuItem::action(APP_SWITCHER, text().desktop_switcher));
+    }
     match below(&items)? {
+        APP_SWITCHER => super::desktop_switcher::show(&gfx, owner, anchor, look, &shown),
+
         NOTIFICATION_CENTER => {
             use muelle_shell::notifications::{self, Access};
             let status = match notifications::access() {

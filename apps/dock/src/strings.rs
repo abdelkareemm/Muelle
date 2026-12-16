@@ -19,6 +19,7 @@ mod ru;
 mod zh;
 
 pub struct Strings {
+    pub desktop_switcher: &'static str,
     pub desktop_native: [&'static str; 5],
     pub desktop_notifications: [&'static str; 7],
     pub desktop_volume: [&'static str; 5],
