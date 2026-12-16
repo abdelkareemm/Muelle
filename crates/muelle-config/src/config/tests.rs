@@ -654,3 +654,16 @@ fn control_center_is_opt_in_and_survives_roundtrip() -> Result<(), serde_json::E
     assert_eq!(saved, chosen);
     Ok(())
 }
+
+#[test]
+fn window_management_is_opt_in_and_persists() -> Result<(), serde_json::Error> {
+    assert!(!Config::default().desktop_window_management);
+    assert!(!serde_json::from_str::<Config>("{}")?.desktop_window_management);
+    let chosen: Config = serde_json::from_str(r#"{"desktopWindowManagement":true}"#)?;
+    assert!(chosen.desktop_window_management);
+    assert_eq!(
+        serde_json::from_str::<Config>(&serde_json::to_string(&chosen)?)?,
+        chosen
+    );
+    Ok(())
+}

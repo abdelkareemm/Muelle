@@ -1,4 +1,6 @@
 {
+  "desktopWindowManagement": "Window management",
+  "desktopWindowManagementHint": "Adds window tiling and positioning to the system menu.",
   "desktopControlCenter": "제어 센터",
   "desktopControlCenterHint": "시스템 메뉴에 오디오, 전원 및 Windows 제어를 추가합니다.",
   "dockApps": "표시할 앱",

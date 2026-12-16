@@ -130,6 +130,7 @@ pub struct Config {
     pub menu_bar: bool,
     /// Opt-in themed Control Center in the system menu.
     pub desktop_control_center: bool,
+    pub desktop_window_management: bool,
     /// Keep the menu bar off screen until the pointer touches the top edge.
     pub menu_bar_auto_hide: bool,
     /// Intelligent hiding of the menu bar, as the dock's (issue #61): it
@@ -557,6 +558,7 @@ impl Default for Config {
             jump_lists: true,
             menu_bar: true,
             desktop_control_center: false,
+            desktop_window_management: false,
             menu_bar_auto_hide: false,
             menu_bar_smart_hide: false,
             ai_usage: true,

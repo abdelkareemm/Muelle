@@ -1,4 +1,6 @@
 {
+  "desktopWindowManagement": "Window management",
+  "desktopWindowManagementHint": "Adds window tiling and positioning to the system menu.",
   "desktopControlCenter": "مركز التحكم",
   "desktopControlCenterHint": "يضيف عناصر التحكم بالصوت والطاقة وWindows إلى قائمة النظام.",
   "dockApps": "التطبيقات المعروضة",

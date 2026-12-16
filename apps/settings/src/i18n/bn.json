@@ -1,4 +1,6 @@
 {
+  "desktopWindowManagement": "Window management",
+  "desktopWindowManagementHint": "Adds window tiling and positioning to the system menu.",
   "desktopControlCenter": "নিয়ন্ত্রণ কেন্দ্র",
   "desktopControlCenterHint": "সিস্টেম মেনুতে অডিও, পাওয়ার এবং Windows নিয়ন্ত্রণ যোগ করে।",
   "dockApps": "দেখানো অ্যাপ",

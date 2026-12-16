@@ -178,6 +178,7 @@ export interface Config {
   jumpLists: boolean;
   menuBar: boolean;
   desktopControlCenter: boolean;
+  desktopWindowManagement: boolean;
   menuBarAutoHide: boolean;
   menuBarSmartHide?: boolean;
   aiUsage: boolean;
