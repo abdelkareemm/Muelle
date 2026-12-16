@@ -1,7 +1,7 @@
 {
-  "desktopWindowGap": "Window layout gap",
-  "desktopAppSwitcher": "Application switcher",
-  "desktopAppSwitcherHint": "Adds application switching to the system menu; preserves native Alt+Tab.",
+  "desktopWindowGap": "উইন্ডোর ফাঁক",
+  "desktopAppSwitcher": "অ্যাপ পরিবর্তক",
+  "desktopAppSwitcherHint": "সিস্টেম মেনুতে অ্যাপ পরিবর্তন যোগ করে; Alt+Tab অক্ষুণ্ণ রাখে।",
   "desktopExperience": "ডেস্কটপ অভিজ্ঞতা",
   "desktopExperienceHint": "নিচের ঐচ্ছিক মডিউল চালু করুন। বন্ধ করলেও পছন্দ সংরক্ষিত থাকে।",
   "desktopNotificationCenter": "বিজ্ঞপ্তি কেন্দ্র",

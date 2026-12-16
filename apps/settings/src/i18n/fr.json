@@ -1,7 +1,7 @@
 {
-  "desktopWindowGap": "Window layout gap",
-  "desktopAppSwitcher": "Application switcher",
-  "desktopAppSwitcherHint": "Adds application switching to the system menu; preserves native Alt+Tab.",
+  "desktopWindowGap": "Espacement des fenêtres",
+  "desktopAppSwitcher": "Sélecteur d’applications",
+  "desktopAppSwitcherHint": "Ajoute le sélecteur au menu système ; conserve Alt+Tab.",
   "desktopExperience": "Expérience de bureau",
   "desktopExperienceHint": "Active les modules facultatifs ci-dessous. Les préférences sont conservées à l’arrêt.",
   "desktopNotificationCenter": "Centre de notifications",
