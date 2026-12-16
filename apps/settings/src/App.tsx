@@ -1023,6 +1023,10 @@ export function App() {
                   <Toggle label={t.desktopHotCorner} checked={config.desktopHotCorner ?? false}
                     onChange={(desktopHotCorner) => update({ desktopHotCorner })} />
                 </Row>
+                <Row label={t.desktopStacks} hint={t.desktopStacksHint}>
+                  <Toggle label={t.desktopStacks} checked={config.desktopStacks ?? false}
+                    onChange={(desktopStacks) => update({ desktopStacks })} />
+                </Row>
                 <Row label={t.desktopNotificationCenter} hint={t.desktopNotificationCenterHint}>
                   <Toggle label={t.desktopNotificationCenter} checked={config.desktopNotificationCenter ?? false}
                     onChange={(desktopNotificationCenter) => update({ desktopNotificationCenter })} />

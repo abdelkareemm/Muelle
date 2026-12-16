@@ -752,3 +752,16 @@ fn control_center_shortcut_uses_safe_parser_and_persists() -> Result<(), serde_j
     );
     Ok(())
 }
+
+#[test]
+fn desktop_stacks_is_opt_in_and_persists() -> Result<(), serde_json::Error> {
+    assert!(!Config::default().desktop_stacks);
+    assert!(!serde_json::from_str::<Config>("{}")?.desktop_stacks);
+    let chosen: Config = serde_json::from_str(r#"{"desktopStacks":true}"#)?;
+    assert!(chosen.desktop_stacks);
+    assert_eq!(
+        serde_json::from_str::<Config>(&serde_json::to_string(&chosen)?)?,
+        chosen
+    );
+    Ok(())
+}

@@ -136,6 +136,7 @@ pub struct Config {
     pub desktop_window_gap: u32,
     pub desktop_app_switcher: bool,
     pub desktop_hot_corner: bool,
+    pub desktop_stacks: bool,
     pub desktop_notification_center: bool,
     /// Keep the menu bar off screen until the pointer touches the top edge.
     pub menu_bar_auto_hide: bool,
@@ -575,6 +576,7 @@ impl Default for Config {
             desktop_window_gap: 8,
             desktop_app_switcher: false,
             desktop_hot_corner: false,
+            desktop_stacks: false,
             desktop_notification_center: false,
             menu_bar_auto_hide: false,
             menu_bar_smart_hide: false,

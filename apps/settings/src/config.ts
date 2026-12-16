@@ -184,6 +184,7 @@ export interface Config {
   desktopWindowGap: number;
   desktopAppSwitcher: boolean;
   desktopHotCorner: boolean;
+  desktopStacks: boolean;
   desktopNotificationCenter: boolean;
   menuBarAutoHide: boolean;
   menuBarSmartHide?: boolean;

@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "桌面叠放",
+  "desktopStacksHint": "从系统菜单按类别浏览桌面文件，不移动文件。",
   "desktopControlCenterShortcut": "控制中心快捷键",
   "desktopControlCenterShortcutHint": "例如Ctrl+Alt+C。无效快捷键恢复默认值；已占用的快捷键保留给原应用。",
   "desktopWindowGap": "窗口布局间距",

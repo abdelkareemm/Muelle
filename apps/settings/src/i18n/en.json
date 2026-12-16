@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "Desktop Stacks",
+  "desktopStacksHint": "Browse desktop files by category from the system menu without moving files.",
   "desktopControlCenterShortcut": "Control Center shortcut",
   "desktopControlCenterShortcutHint": "For example Ctrl+Alt+C. Invalid shortcuts reset to this default; shortcuts already in use remain with their owner.",
   "desktopWindowGap": "Window layout gap",

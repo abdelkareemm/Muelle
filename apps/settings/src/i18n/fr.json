@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "Piles du bureau",
+  "desktopStacksHint": "Parcourez les fichiers du bureau par catégorie sans les déplacer.",
   "desktopControlCenterShortcut": "Raccourci du Centre de contrôle",
   "desktopControlCenterShortcutHint": "Par exemple Ctrl+Alt+C. Les raccourcis invalides sont réinitialisés ; ceux déjà utilisés restent à leur propriétaire.",
   "desktopWindowGap": "Espacement des fenêtres",

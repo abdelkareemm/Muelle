@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "حزم سطح المكتب",
+  "desktopStacksHint": "تصفح ملفات سطح المكتب حسب الفئة دون نقلها.",
   "desktopControlCenterShortcut": "اختصار مركز التحكم",
   "desktopControlCenterShortcutHint": "مثلاً Ctrl+Alt+C. تعاد الاختصارات غير الصالحة إلى الافتراضي؛ تبقى المستخدمة لمالكها.",
   "desktopWindowGap": "تباعد النوافذ",

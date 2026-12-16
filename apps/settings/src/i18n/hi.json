@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "डेस्कटॉप स्टैक",
+  "desktopStacksHint": "फ़ाइलों को स्थानांतरित किए बिना सिस्टम मेनू से श्रेणी के अनुसार देखें।",
   "desktopControlCenterShortcut": "नियंत्रण केंद्र शॉर्टकट",
   "desktopControlCenterShortcutHint": "जैसे Ctrl+Alt+C। अमान्य शॉर्टकट रीसेट होते हैं; उपयोग में शॉर्टकट अपने ऐप के पास रहते हैं।",
   "desktopWindowGap": "विंडो अंतर",

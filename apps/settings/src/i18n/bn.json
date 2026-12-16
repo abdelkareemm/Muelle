@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "ডেস্কটপ স্ট্যাক",
+  "desktopStacksHint": "ফাইল না সরিয়ে বিভাগ অনুযায়ী ডেস্কটপ ফাইল দেখুন।",
   "desktopControlCenterShortcut": "নিয়ন্ত্রণ কেন্দ্র শর্টকাট",
   "desktopControlCenterShortcutHint": "যেমন Ctrl+Alt+C। অবৈধ শর্টকাট রিসেট হয়; ব্যবহৃত শর্টকাট তার অ্যাপের থাকে।",
   "desktopWindowGap": "উইন্ডোর ফাঁক",

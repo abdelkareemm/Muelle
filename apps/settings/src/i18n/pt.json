@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "Pilhas da área de trabalho",
+  "desktopStacksHint": "Explore arquivos da área de trabalho por categoria sem movê-los.",
   "desktopControlCenterShortcut": "Atalho da Central de controle",
   "desktopControlCenterShortcutHint": "Por exemplo Ctrl+Alt+C. Atalhos inválidos são redefinidos; os ocupados permanecem com seu proprietário.",
   "desktopWindowGap": "Espaço entre janelas",

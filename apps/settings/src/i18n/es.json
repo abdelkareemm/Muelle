@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "Pilas de escritorio",
+  "desktopStacksHint": "Explora archivos del escritorio por categoría desde el menú del sistema sin moverlos.",
   "desktopControlCenterShortcut": "Atajo del Centro de control",
   "desktopControlCenterShortcutHint": "Por ejemplo Ctrl+Alt+C. Los atajos no válidos se restablecen; los ocupados conservan su propietario.",
   "desktopWindowGap": "Separación de ventanas",

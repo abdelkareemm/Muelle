@@ -1,4 +1,6 @@
 {
+  "desktopStacks": "Стопки рабочего стола",
+  "desktopStacksHint": "Просматривайте файлы рабочего стола по категориям без перемещения.",
   "desktopControlCenterShortcut": "Сочетание для Пункта управления",
   "desktopControlCenterShortcutHint": "Например Ctrl+Alt+C. Недопустимые сочетания сбрасываются; занятые остаются у владельца.",
   "desktopWindowGap": "Отступ окон",
