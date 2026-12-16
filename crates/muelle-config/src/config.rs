@@ -129,6 +129,7 @@ pub struct Config {
     /// macOS-style bar across the top with the clock and status items.
     pub menu_bar: bool,
     /// Opt-in themed Control Center in the system menu.
+    pub desktop_experience: bool,
     pub desktop_control_center: bool,
     pub desktop_window_management: bool,
     pub desktop_hot_corner: bool,
@@ -559,6 +560,7 @@ impl Default for Config {
             click_shows_windows: true,
             jump_lists: true,
             menu_bar: true,
+            desktop_experience: false,
             desktop_control_center: false,
             desktop_window_management: false,
             desktop_hot_corner: false,

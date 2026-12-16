@@ -177,6 +177,7 @@ export interface Config {
   clickShowsWindows: boolean;
   jumpLists: boolean;
   menuBar: boolean;
+  desktopExperience: boolean;
   desktopControlCenter: boolean;
   desktopWindowManagement: boolean;
   desktopHotCorner: boolean;

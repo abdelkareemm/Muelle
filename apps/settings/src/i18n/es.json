@@ -1,4 +1,6 @@
 {
+  "desktopExperience": "Desktop experience",
+  "desktopExperienceHint": "Enable optional desktop modules below. Turning this off preserves their preferences.",
   "desktopNotificationCenter": "Centro de notificaciones",
   "desktopNotificationCenterHint": "Añade acceso a notificaciones y al panel nativo de Windows al menú del sistema.",
   "desktopHotCorner": "Esquina activa para mostrar el escritorio",

@@ -1,4 +1,6 @@
 {
+  "desktopExperience": "Desktop experience",
+  "desktopExperienceHint": "Enable optional desktop modules below. Turning this off preserves their preferences.",
   "desktopNotificationCenter": "सूचना केंद्र",
   "desktopNotificationCenterHint": "सिस्टम मेनू में सूचनाएं और Windows पैनल जोड़ता है।",
   "desktopHotCorner": "डेस्कटॉप हॉट कॉर्नर",

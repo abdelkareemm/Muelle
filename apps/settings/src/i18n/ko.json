@@ -1,4 +1,6 @@
 {
+  "desktopExperience": "Desktop experience",
+  "desktopExperienceHint": "Enable optional desktop modules below. Turning this off preserves their preferences.",
   "desktopNotificationCenter": "알림 센터",
   "desktopNotificationCenterHint": "시스템 메뉴에 알림 및 Windows 패널 접근을 추가합니다.",
   "desktopHotCorner": "바탕 화면 핫 코너",

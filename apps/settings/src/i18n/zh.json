@@ -1,4 +1,6 @@
 {
+  "desktopExperience": "Desktop experience",
+  "desktopExperienceHint": "Enable optional desktop modules below. Turning this off preserves their preferences.",
   "desktopNotificationCenter": "通知中心",
   "desktopNotificationCenterHint": "在系统菜单中添加通知访问和原生Windows面板。",
   "desktopHotCorner": "显示桌面触发角",

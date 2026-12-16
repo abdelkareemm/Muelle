@@ -693,3 +693,17 @@ fn notification_center_is_opt_in_and_persists() -> Result<(), serde_json::Error>
     );
     Ok(())
 }
+
+#[test]
+fn desktop_master_is_opt_in_and_preserves_independent_choices() -> Result<(), serde_json::Error> {
+    assert!(!Config::default().desktop_experience);
+    let chosen: Config =
+        serde_json::from_str(r#"{"desktopExperience":false,"desktopControlCenter":true}"#)?;
+    assert!(!chosen.desktop_experience);
+    assert!(chosen.desktop_control_center);
+    assert_eq!(
+        serde_json::from_str::<Config>(&serde_json::to_string(&chosen)?)?,
+        chosen
+    );
+    Ok(())
+}

@@ -991,6 +991,10 @@ export function App() {
                     onChange={(menuBar) => update({ menuBar })}
                   />
                 </Row>
+                <Row label={t.desktopExperience} hint={t.desktopExperienceHint}>
+                  <Toggle label={t.desktopExperience} checked={config.desktopExperience ?? false}
+                    onChange={(desktopExperience) => update({ desktopExperience })} />
+                </Row>
                 <Row label={t.desktopControlCenter} hint={t.desktopControlCenterHint}>
                   <Toggle label={t.desktopControlCenter} checked={config.desktopControlCenter ?? false}
                     onChange={(desktopControlCenter) => update({ desktopControlCenter })} />
