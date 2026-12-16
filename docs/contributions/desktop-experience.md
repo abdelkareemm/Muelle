@@ -1,25 +1,14 @@
-# Desktop experience contribution checkpoint
+# Desktop expansion checkpoint
 
 Base: bb0f549490c1d47300f7e6902c45e810c28f0a10
+Branch: feat/macos-desktop-experience (personal fork only).
 
-## Prepared PR: Deduplicate Launchpad application aliases
+Implemented: opt-in master switch; Control Center themed menu with shared volume/mute, audio device selection, power modes and explicitly labeled native settings fallbacks; configurable collision-safe shortcut; native notification capability/status menu; app-centered grouped window switcher menu; window placement with configurable gaps; delayed bottom-right Show Desktop hot corner; bounded background read-only Desktop Stacks; draggable clock card with coordinate persistence; Launchpad deduplication and keyboard traversal; nonpersistent --safe-desktop recovery flag propagated through watchdog.
 
-Problem: all_apps sorts by name before adjacent deduplication by target. Aliases with different names can survive if another application sorts between them.
+Verification: cargo fmt --all --check passed; strict workspace Clippy passed before final accessory-test fix; cargo test --workspace --locked passed after fix (Dock 358 passed, 105 ignored); Settings 88 tests passed before clock additions, clock-inclusive build and two focused locale/inventory tests passed. Debug Dock build passed. Isolated runtime confirmed clock card rendering with existing Dock/menu bar. Installed Muelle was restored afterward. No claim of verified audio changes, window placement, shortcut display, drag persistence, multi-monitor, Windows 10, notification permission flows or hot-corner activation. The shortcut runtime observation is under investigation. Local private screenshots in runtime-profile are excluded from Git.
 
-Solution: retain the first alphabetical alias using a temporary case-normalized identity set. Preserve distinct applications with identical names, existing uninstall filtering, and the current application provider. No settings or dependencies added; no persistent worker or cache.
+Remaining: dedicated coordinated graphical Control Center, custom authorized notification listing/banners, Mission Control/Spaces beyond native Task View, full graphical keyboard app switcher, volume/brightness HUDs, additional widgets, generalized hot corners, Stage Manager, performance baseline/comparison and broad runtime validation. Current native menus/fallbacks do not satisfy all original graphical surface requirements.
 
-Verification: regression test covers nonadjacent aliases, ASCII case-insensitive targets, identical names with distinct targets, uninstallers and file results. Runtime UI and performance measurements have not been performed.
+Next: finish shortcut runtime investigation; optional volume HUD work underway; then rerun strict checks for new changes. Do not restart fork/research. Build Settings before workspace checks per CONTRIBUTING.md. Development runtime uses isolated APPDATA/runtime-profile and checkUpdates=false/autoUpdate=false; never publish private screenshots. Do not open upstream PRs/issues.
 
-## Architecture proposal draft (not published)
-
-Discuss a coordinated optional desktop expansion before submitting architectural changes, as CONTRIBUTING.md requests. Reuse apps/dock overlays and menu bar, muelle-search Launchpad, muelle-shell providers and native panel placement, muelle-config persistence, and the existing Settings app. Preserve opt-in defaults and native Windows recovery. Notification access requires a separate package-identity and consent investigation; no notification replacement has been implemented.
-
-Existing overlaps to review: #243 Liquid Glass, #240 network menu, #244 search activation, #245 menu bar tray popup. Only recent open issues and PRs were inspected, not a comprehensive historical search.
-
-## Outstanding scope
-
-The requested desktop expansion is NOT implemented. Control Center, notification center/banners, Mission Control/Spaces, app switcher, widgets, hot corners, window management, HUDs, shared coordinator, new settings, runtime validation, performance comparisons and visual evidence remain outstanding. No claim of completion or compatibility verification is made.
-
-## Local verification
-
-Follow CONTRIBUTING.md: install pnpm 11 and Node 24, build Settings before workspace checks, then run cargo fmt, clippy and workspace tests. Focused test: cargo test -p muelle-search --locked catalog_deduplicates_nonadjacent_aliases_without_merging_distinct_apps.
+Suggested focused PRs: Launchpad catalog/navigation; opt-in config and shared system menus; public Win32 window placement; read-only Desktop Stacks; clock widget; validated shortcut/safe mode. CONTRIBUTING.md requires issue discussion for large architecture changes; no issue has been published.
