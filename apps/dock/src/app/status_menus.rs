@@ -88,6 +88,90 @@ pub(super) fn show(gfx: &Gfx, anchor: POINT, look: crate::appearance::Look, kind
     }
 }
 
+/// A transient Control Center using the shared glass menu, device provider and
+/// power provider. Native Windows pages remain available for hardware controls.
+pub(super) fn control_center(
+    gfx: &Gfx,
+    owner: windows::Win32::Foundation::HWND,
+    anchor: POINT,
+    look: crate::appearance::Look,
+) {
+    const PAGES: &[(&str, &str)] = &[
+        ("Wi-Fi — Windows settings", "ms-settings:network-wifi"),
+        ("Bluetooth — Windows settings", "ms-settings:bluetooth"),
+        (
+            "Airplane mode — Windows settings",
+            "ms-settings:network-airplanemode",
+        ),
+        (
+            "Display and brightness — Windows settings",
+            "ms-settings:display",
+        ),
+        ("Night light — Windows settings", "ms-settings:nightlight"),
+        (
+            "Notifications — Windows settings",
+            "ms-settings:notifications",
+        ),
+        (
+            "Accessibility — Windows settings",
+            "ms-settings:easeofaccess",
+        ),
+        ("Battery — Windows settings", "ms-settings:batterysaver"),
+    ];
+    // Providers are queried on opening only; closing disposes every row.
+    let outputs = audio_devices::devices(Flow::Output);
+    let inputs = audio_devices::devices(Flow::Input);
+    let mut items = sound_items(&outputs, &inputs);
+    if let Some(current) = power_mode::current() {
+        items.push(MenuItem::Separator);
+        items.extend(power_items(current).into_iter().filter(|item| {
+            !matches!(
+                item,
+                MenuItem::Action {
+                    command: SETTINGS,
+                    ..
+                }
+            )
+        }));
+    }
+    items.push(MenuItem::Separator);
+    items.extend(
+        PAGES
+            .iter()
+            .enumerate()
+            .map(|(i, (label, _))| MenuItem::action(1000 + i as u32, *label)),
+    );
+    let Some(command) = menu::show_below(gfx, owner, &items, anchor, look) else {
+        return;
+    };
+    if command >= 1000 {
+        if let Some((_, page)) = PAGES.get((command - 1000) as usize) {
+            let _ = shell_work::dispatch(ShellAction::Open { id: (*page).into() });
+        }
+    } else if command >= MODE {
+        if let Some(mode) = PowerMode::ALL.get((command - MODE) as usize)
+            && !power_mode::set(*mode)
+        {
+            shell_work::notify_not_started();
+        }
+    } else if command == SETTINGS {
+        open(StatusMenu::Sound);
+    } else {
+        let (devices, base) = if command >= INPUT {
+            (&inputs, INPUT)
+        } else {
+            (&outputs, OUTPUT)
+        };
+        if let Some(device) = command
+            .checked_sub(base)
+            .and_then(|i| devices.get(i as usize))
+            && audio_devices::set_default(&device.id).is_err()
+        {
+            shell_work::notify_not_started();
+        }
+    }
+}
+
 /// Windows' own page for what the menu offers.
 fn open(kind: StatusMenu) {
     let page = match kind {

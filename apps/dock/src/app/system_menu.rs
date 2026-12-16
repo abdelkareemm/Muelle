@@ -49,6 +49,8 @@ const TASK_MANAGER: u32 = 8;
 const SLEEP: u32 = 9;
 const RESTART: u32 = 10;
 const SHUT_DOWN: u32 = 11;
+const CONTROL_CENTER: u32 = 12;
+const WINDOW_LAYOUT: u32 = 13;
 const FIRST_APP: u32 = 100;
 /// Icon pixels asked for; the menu scales them to its rows.
 const ICON_PIXELS: u32 = 32;
@@ -78,6 +80,7 @@ pub(crate) struct Request {
     shown: Vec<TrackedWindow>,
     /// The window in front.
     front: isize,
+    control_center: bool,
 }
 
 /// Something that ends what the user is doing, or pauses it.
@@ -266,6 +269,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
         windows,
         shown,
         front,
+        control_center,
     } = request;
     let below = |items: &[MenuItem]| match spring {
         Some(origin) => menu::show_springing(&gfx, owner, items, anchor, look, origin),
@@ -282,7 +286,42 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
         });
     let front_name = front_target.as_ref().map(|(name, _)| name.as_str());
     let open = |id: &str| Some(Outside::Open(id.to_owned()));
-    match below(&main_items(front_name))? {
+    let mut items = main_items(front_name);
+    if control_center {
+        items.insert(4, MenuItem::action(CONTROL_CENTER, "Control Center"));
+        items.insert(5, MenuItem::action(WINDOW_LAYOUT, "Window layout"));
+    }
+    match below(&items)? {
+        WINDOW_LAYOUT => {
+            use muelle_shell::desktop_windows::{self, Placement};
+            let choices = [
+                ("Left half", Placement::Left),
+                ("Right half", Placement::Right),
+                ("Top half", Placement::Top),
+                ("Bottom half", Placement::Bottom),
+                ("Top left", Placement::TopLeft),
+                ("Top right", Placement::TopRight),
+                ("Bottom left", Placement::BottomLeft),
+                ("Bottom right", Placement::BottomRight),
+                ("Center", Placement::Center),
+                ("Maximize", Placement::Maximize),
+                ("Restore", Placement::Restore),
+            ];
+            let rows: Vec<_> = choices
+                .iter()
+                .enumerate()
+                .map(|(i, (name, _))| MenuItem::action(i as u32 + 1, *name))
+                .collect();
+            if let Some(index) = below(&rows).and_then(|id| id.checked_sub(1))
+                && let Some((_, placement)) = choices.get(index as usize)
+                && desktop_windows::place(front, *placement, 8).is_err()
+            {
+                shell_work::notify_not_started();
+            }
+        }
+        CONTROL_CENTER => {
+            super::status_menus::control_center(&gfx, owner, anchor, look);
+        }
         ABOUT => return open("ms-settings:about"),
         WINDOWS_SETTINGS => return open("ms-settings:"),
         MUELLE_SETTINGS => {
@@ -373,6 +412,7 @@ impl App {
             windows,
             shown: self.windows.clone(),
             front,
+            control_center: self.config.desktop_control_center,
         })))
     }
 
