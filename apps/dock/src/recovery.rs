@@ -20,6 +20,14 @@ use windows::Win32::{
 
 use crate::guard;
 
+/// Process-only escape hatch: leaves all saved feature preferences intact.
+/// Pass --safe-desktop when starting a development build to disable expansion
+/// surfaces even if Settings enables them later in the same session.
+pub fn desktop_expansion_disabled() -> bool {
+    static DISABLED: OnceLock<bool> = OnceLock::new();
+    *DISABLED.get_or_init(|| std::env::args_os().any(|arg| arg == "--safe-desktop"))
+}
+
 pub const RECOVERED_FLAG: &str = "--recovered";
 const STABLE_FOR: Duration = Duration::from_secs(60);
 static START: OnceLock<(bool, Instant)> = OnceLock::new();

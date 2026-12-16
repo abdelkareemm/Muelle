@@ -451,9 +451,15 @@ impl App {
             windows,
             shown: self.windows.clone(),
             front,
-            control_center: self.config.desktop_control_center,
-            window_management: self.config.desktop_window_management,
-            notification_center: self.config.desktop_notification_center,
+            control_center: self.config.desktop_control_center
+                && self.config.desktop_experience
+                && !crate::recovery::desktop_expansion_disabled(),
+            window_management: self.config.desktop_window_management
+                && self.config.desktop_experience
+                && !crate::recovery::desktop_expansion_disabled(),
+            notification_center: self.config.desktop_notification_center
+                && self.config.desktop_experience
+                && !crate::recovery::desktop_expansion_disabled(),
         })))
     }
 
