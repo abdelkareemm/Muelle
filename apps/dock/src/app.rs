@@ -20,6 +20,7 @@ mod backdrops;
 mod clock;
 mod companion;
 pub(crate) use companion::companion_poke;
+mod desktop_switcher;
 mod display_apps;
 mod drag;
 mod events;
