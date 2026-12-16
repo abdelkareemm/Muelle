@@ -35,8 +35,8 @@ pub async fn request_access() -> windows::core::Result<UserNotificationListenerA
 
 /// Authorized snapshot. Consumers own returned notifications and must discard
 /// contents when disabled or access is revoked. No content is logged here.
-/// The call waits for Windows: use a worker, never a paint/input handler.
-pub fn snapshot() -> windows::core::Result<Vec<UserNotification>> {
+/// Await outside paint/input handlers; no blocking message-pump wait.
+pub async fn snapshot() -> windows::core::Result<Vec<UserNotification>> {
     let listener = UserNotificationListener::Current()?;
     if listener.GetAccessStatus()? != UserNotificationListenerAccessStatus::Allowed {
         return Err(windows::core::Error::from_hresult(windows::core::HRESULT(
@@ -45,7 +45,7 @@ pub fn snapshot() -> windows::core::Result<Vec<UserNotification>> {
     }
     let notifications = listener
         .GetNotificationsAsync(NotificationKinds::Toast)?
-        .get()?;
+        .await?;
     let mut result = Vec::new();
     for index in 0..notifications.Size()? {
         result.push(notifications.GetAt(index)?);
