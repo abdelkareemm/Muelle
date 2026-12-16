@@ -78,7 +78,7 @@ impl Launch {
             return false;
         };
         let closed = held == Held::Open && self.popup.is_none();
-        if !closed && !(released && held == Held::Pressed) {
+        if !(closed || released && held == Held::Pressed) {
             return false;
         }
         self.hold = Some((slot, Held::Dropping));

@@ -123,12 +123,13 @@ mod tests {
     use super::*;
     #[test]
     fn invalid_window_reports_invalid_handle() {
-        let error = place(
+        let Err(error) = place(
             windows::Win32::Foundation::HWND::default(),
             Placement::Left,
             8,
-        )
-        .expect_err("a missing target cannot be placed");
+        ) else {
+            panic!("a missing target cannot be placed");
+        };
         assert_eq!(error.code().0 as u32, 0x80070006);
     }
 
