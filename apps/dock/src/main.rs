@@ -73,7 +73,10 @@ fn main() -> Result<()> {
         let _ = SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOOPENFILEERRORBOX);
     }
     leave_working_folder();
-    let args: Vec<String> = env::args().skip(1).collect();
+    let args: Vec<String> = env::args()
+        .skip(1)
+        .filter(|arg| arg != "--safe-desktop")
+        .collect();
     match args
         .iter()
         .map(String::as_str)
