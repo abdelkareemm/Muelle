@@ -9,7 +9,8 @@ use windows::Win32::Foundation::{HWND, LPARAM, WPARAM};
 use windows::Win32::Security::Authentication::Identity::{GetUserNameExW, NameDisplay};
 use windows::Win32::System::Com::{COINIT_APARTMENTTHREADED, CoInitializeEx};
 use windows::Win32::UI::Input::KeyboardAndMouse::{
-    VIRTUAL_KEY, VK_DOWN, VK_ESCAPE, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN, VK_RIGHT, VK_UP,
+    VIRTUAL_KEY, VK_DOWN, VK_END, VK_ESCAPE, VK_HOME, VK_LEFT, VK_NEXT, VK_PRIOR, VK_RETURN,
+    VK_RIGHT, VK_SHIFT, VK_TAB, VK_UP,
 };
 use windows::Win32::UI::WindowsAndMessaging::{
     BeginDeferWindowPos, DeferWindowPos, EndDeferWindowPos, EnumWindows, GWL_EXSTYLE,
@@ -394,12 +395,34 @@ impl App {
         }
         let launch = self.launch.as_mut()?;
         let (dx, dy) = match key {
+            VK_TAB => {
+                let backwards = crate::input::key_down(VK_SHIFT);
+                let next = launch.screen().sequential(launch.selected, backwards);
+                if next.is_some() {
+                    launch.selected = next;
+                } else {
+                    let old_page = launch.page;
+                    let old_selection = launch.selected;
+                    launch.turn(if backwards { -1 } else { 1 });
+                    if launch.page != old_page {
+                        launch.selected = launch.screen().sequential(None, backwards);
+                    } else {
+                        launch.selected = old_selection;
+                    }
+                }
+                return Some(Action::Redraw);
+            }
+            VK_HOME | VK_END => {
+                launch.selected = launch.screen().sequential(None, key == VK_END);
+                return Some(Action::Redraw);
+            }
             VK_LEFT => (-1, 0),
             VK_RIGHT => (1, 0),
             VK_UP => (0, -1),
             VK_DOWN => (0, 1),
             VK_PRIOR | VK_NEXT => {
                 launch.turn(if key == VK_NEXT { 1 } else { -1 });
+                launch.selected = launch.screen().sequential(None, key == VK_PRIOR);
                 return Some(Action::Redraw);
             }
             VK_ESCAPE => return Some(Action::Hide),

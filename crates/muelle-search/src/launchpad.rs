@@ -90,6 +90,26 @@ impl Screen {
             .map(|&(_, area)| area)
     }
 
+    /// Sequential keyboard traversal follows visible layout order and stops at
+    /// the page edge so the caller can turn pages without losing an item.
+    pub fn sequential(&self, from: Option<Slot>, backwards: bool) -> Option<Slot> {
+        let slots: Vec<_> = self
+            .cells
+            .iter()
+            .map(|(slot, _)| *slot)
+            .filter(|slot| matches!(slot, Slot::Pinned(_) | Slot::Recommended(_) | Slot::App(_)))
+            .collect();
+        let index = from.and_then(|slot| slots.iter().position(|value| *value == slot));
+        match (index, backwards) {
+            (None, false) => slots.first().copied(),
+            (None, true) => slots.last().copied(),
+            (Some(index), false) => slots.get(index + 1).copied(),
+            (Some(index), true) => index
+                .checked_sub(1)
+                .and_then(|index| slots.get(index).copied()),
+        }
+    }
+
     /// Where the arrow keys go from `from`: the nearest thing that can be
     /// opened in the direction `(dx, dy)`.
     pub fn neighbour(&self, from: Option<Slot>, dx: i32, dy: i32) -> Option<Slot> {
@@ -464,6 +484,26 @@ pub fn recent_files(limit: usize) -> Vec<Entry> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sequential_navigation_visits_each_visible_entry_and_stops_at_edges() {
+        let laid = screen(1280.0, 720.0, 8, 6, 137, 0);
+        let expected: Vec<_> = laid
+            .cells
+            .iter()
+            .map(|(slot, _)| *slot)
+            .filter(|slot| matches!(slot, Slot::Pinned(_) | Slot::Recommended(_) | Slot::App(_)))
+            .collect();
+        let mut actual = Vec::new();
+        let mut selected = laid.sequential(None, false);
+        while let Some(slot) = selected {
+            actual.push(slot);
+            selected = laid.sequential(Some(slot), false);
+        }
+        assert_eq!(actual, expected);
+        assert_eq!(laid.sequential(expected.first().copied(), true), None);
+        assert_eq!(laid.sequential(None, true), expected.last().copied());
+    }
 
     #[test]
     fn catalog_deduplicates_nonadjacent_aliases_without_merging_distinct_apps() {
