@@ -21,6 +21,30 @@ use super::{
 };
 
 impl MenuBar {
+    /// Reuses the primary bar's existing endpoint subscription.
+    pub(crate) fn desktop_volume(&mut self) -> Option<Volume> {
+        self.audio.as_mut()?.volume()
+    }
+
+    pub(crate) fn desktop_adjust_volume(&mut self, delta: Option<i8>) -> Result<()> {
+        let audio = self
+            .audio
+            .as_mut()
+            .ok_or_else(|| anyhow::anyhow!("audio unavailable"))?;
+        match delta {
+            Some(delta) => {
+                let current = audio
+                    .volume()
+                    .ok_or_else(|| anyhow::anyhow!("audio unavailable"))?;
+                audio.set_percent(
+                    (i16::from(current.percent) + i16::from(delta)).clamp(0, 100) as u8,
+                )?;
+            }
+            None => audio.toggle_mute()?,
+        }
+        Ok(())
+    }
+
     pub(super) fn sync_progress_watch(&mut self) {
         let shown = self.music_popup_shown() || self.mirrors.iter().any(MenuBar::music_popup_shown);
         if let Some(media) = &self.media {

@@ -1,6 +1,29 @@
 use super::Strings;
 
 pub(super) const TEXT: Strings = Strings {
+    desktop_native: [
+        "Task View — Windows",
+        "Notification Center — Windows",
+        "Calendar — Windows",
+        "Screenshot — Windows Snipping Tool",
+        "Widgets — Windows",
+    ],
+    desktop_notifications: [
+        "Notification Center",
+        "Notification mirroring unavailable: this install lacks Windows access.",
+        "Notification access has not been granted.",
+        "Notification access denied. Native notifications remain available.",
+        "Windows notification access allowed. Native center retains all actions.",
+        "Open Windows Notification Center",
+        "Notification privacy — Windows settings",
+    ],
+    desktop_volume: [
+        "Volume",
+        "Decrease volume",
+        "Increase volume",
+        "Mute",
+        "Unmute",
+    ],
     control_center: "Control Center",
     window_layout: "Window layout",
     window_layouts: [

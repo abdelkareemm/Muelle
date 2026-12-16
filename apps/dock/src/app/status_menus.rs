@@ -118,10 +118,35 @@ pub(super) fn control_center(
         ),
         ("Battery — Windows settings", "ms-settings:batterysaver"),
     ];
+    let mut volume = None;
+    with_app("read control center volume", |app| {
+        volume = app.menubar.as_mut().and_then(|bar| bar.desktop_volume());
+        Ok(())
+    });
     // Providers are queried on opening only; closing disposes every row.
     let outputs = audio_devices::devices(Flow::Output);
     let inputs = audio_devices::devices(Flow::Input);
     let mut items = sound_items(&outputs, &inputs);
+    if let Some(volume) = volume {
+        let text = strings::text();
+        items.insert(
+            0,
+            MenuItem::Header(format!("{}: {}%", text.desktop_volume[0], volume.percent)),
+        );
+        items.insert(1, MenuItem::action(500, text.desktop_volume[1]));
+        items.insert(2, MenuItem::action(501, text.desktop_volume[2]));
+        items.insert(
+            3,
+            MenuItem::action(
+                502,
+                if volume.muted {
+                    text.desktop_volume[4]
+                } else {
+                    text.desktop_volume[3]
+                },
+            ),
+        );
+    }
     if let Some(current) = power_mode::current() {
         items.push(MenuItem::Separator);
         items.extend(power_items(current).into_iter().filter(|item| {
@@ -143,11 +168,11 @@ pub(super) fn control_center(
     );
     items.push(MenuItem::Separator);
     items.extend([
-        MenuItem::action(2000, "Task View — Windows"),
-        MenuItem::action(2001, "Notification Center — Windows"),
-        MenuItem::action(2002, "Calendar — Windows"),
-        MenuItem::action(2003, "Screenshot — Windows Snipping Tool"),
-        MenuItem::action(2004, "Widgets — Windows"),
+        MenuItem::action(2000, strings::text().desktop_native[0]),
+        MenuItem::action(2001, strings::text().desktop_native[1]),
+        MenuItem::action(2002, strings::text().desktop_native[2]),
+        MenuItem::action(2003, strings::text().desktop_native[3]),
+        MenuItem::action(2004, strings::text().desktop_native[4]),
     ]);
     let Some(command) = menu::show_below(gfx, owner, &items, anchor, look) else {
         return;
@@ -174,6 +199,13 @@ pub(super) fn control_center(
         if let Some((_, page)) = PAGES.get((command - 1000) as usize) {
             let _ = shell_work::dispatch(ShellAction::Open { id: (*page).into() });
         }
+    } else if let Some(delta) = volume_command(command) {
+        with_app("adjust control center volume", |app| {
+            if let Some(bar) = &mut app.menubar {
+                bar.desktop_adjust_volume(delta)?;
+            }
+            Ok(())
+        });
     } else if command >= MODE {
         if let Some(mode) = PowerMode::ALL.get((command - MODE) as usize)
             && !power_mode::set(*mode)
@@ -195,6 +227,15 @@ pub(super) fn control_center(
         {
             shell_work::notify_not_started();
         }
+    }
+}
+
+fn volume_command(command: u32) -> Option<Option<i8>> {
+    match command {
+        500 => Some(Some(-5)),
+        501 => Some(Some(5)),
+        502 => Some(None),
+        _ => None,
     }
 }
 
@@ -260,6 +301,16 @@ fn power_items(current: Option<PowerMode>) -> Vec<MenuItem> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn volume_commands_do_not_capture_device_power_or_native_actions() {
+        assert_eq!(volume_command(500), Some(Some(-5)));
+        assert_eq!(volume_command(501), Some(Some(5)));
+        assert_eq!(volume_command(502), Some(None));
+        for command in [SETTINGS, OUTPUT, INPUT, MODE, 1000, 2000, 499, 503] {
+            assert_eq!(volume_command(command), None);
+        }
+    }
 
     fn device(name: &str, default: bool) -> Device {
         Device {

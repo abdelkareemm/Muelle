@@ -19,6 +19,9 @@ mod ru;
 mod zh;
 
 pub struct Strings {
+    pub desktop_native: [&'static str; 5],
+    pub desktop_notifications: [&'static str; 7],
+    pub desktop_volume: [&'static str; 5],
     pub control_center: &'static str,
     pub window_layout: &'static str,
     pub window_layouts: [&'static str; 11],

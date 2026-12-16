@@ -301,28 +301,22 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
     if notification_center {
         items.insert(
             4,
-            MenuItem::action(NOTIFICATION_CENTER, "Notification Center"),
+            MenuItem::action(NOTIFICATION_CENTER, text().desktop_notifications[0]),
         );
     }
     match below(&items)? {
         NOTIFICATION_CENTER => {
             use muelle_shell::notifications::{self, Access};
             let status = match notifications::access() {
-                Access::Unavailable => {
-                    "Notification mirroring unavailable: this install lacks Windows access."
-                }
-                Access::NotRequested => "Notification access has not been granted.",
-                Access::Denied => {
-                    "Notification access denied. Native notifications remain available."
-                }
-                Access::Allowed => {
-                    "Windows notification access allowed. Native center retains all actions."
-                }
+                Access::Unavailable => text().desktop_notifications[1],
+                Access::NotRequested => text().desktop_notifications[2],
+                Access::Denied => text().desktop_notifications[3],
+                Access::Allowed => text().desktop_notifications[4],
             };
             let rows = [
                 MenuItem::Header(status.into()),
-                MenuItem::action(1, "Open Windows Notification Center"),
-                MenuItem::action(2, "Notification privacy — Windows settings"),
+                MenuItem::action(1, text().desktop_notifications[5]),
+                MenuItem::action(2, text().desktop_notifications[6]),
             ];
             match below(&rows) {
                 Some(1) => muelle_shell::launcher::open_notifications(),
