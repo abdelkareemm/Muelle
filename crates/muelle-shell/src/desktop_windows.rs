@@ -3,8 +3,8 @@ use windows::Win32::{
     Foundation::RECT,
     Graphics::Gdi::{GetMonitorInfoW, MONITOR_DEFAULTTONEAREST, MONITORINFO, MonitorFromWindow},
     UI::WindowsAndMessaging::{
-        GetForegroundWindow, GetWindowRect, IsZoomed, SW_MAXIMIZE, SW_RESTORE, SWP_NOACTIVATE,
-        SWP_NOZORDER, SetWindowPos, ShowWindow,
+        GetForegroundWindow, GetWindowRect, IsWindow, IsZoomed, SW_MAXIMIZE, SW_RESTORE,
+        SWP_NOACTIVATE, SWP_NOZORDER, SetWindowPos, ShowWindow,
     },
 };
 
@@ -79,8 +79,10 @@ pub fn place(
 ) -> windows::core::Result<()> {
     // SAFETY: Handles and rectangles come from Windows; no borrowed pointers escape.
     unsafe {
-        if window.0.is_null() {
-            return Err(windows::core::Error::from_thread());
+        if window.0.is_null() || !IsWindow(Some(window)).as_bool() {
+            return Err(windows::core::Error::from_hresult(windows::core::HRESULT(
+                0x80070006u32 as i32,
+            )));
         }
         if placement == Placement::Maximize {
             let _ = ShowWindow(window, SW_MAXIMIZE);

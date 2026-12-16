@@ -18,6 +18,18 @@ use windows::Win32::Foundation::{HWND, POINT};
 /// Selecting an application with several windows opens its window choices.
 pub(super) fn show(gfx: &Gfx, owner: HWND, anchor: POINT, look: Look, windows: &[TrackedWindow]) {
     let groups = grouped(windows);
+    if groups.is_empty() {
+        let _ = menu::show_below(
+            gfx,
+            owner,
+            &[MenuItem::Header(
+                crate::strings::text().system_no_apps.into(),
+            )],
+            anchor,
+            look,
+        );
+        return;
+    }
     let items: Vec<_> = groups
         .iter()
         .enumerate()
