@@ -1,6 +1,7 @@
 use super::Strings;
 
 pub(super) const TEXT: Strings = Strings {
+    desktop_stacks: "Desktop Stacks",
     desktop_switcher: "Application switcher",
     desktop_native: [
         "Task View — Windows",

@@ -53,6 +53,7 @@ const CONTROL_CENTER: u32 = 12;
 const WINDOW_LAYOUT: u32 = 13;
 const NOTIFICATION_CENTER: u32 = 14;
 const APP_SWITCHER: u32 = 15;
+const DESKTOP_STACKS: u32 = 16;
 const FIRST_APP: u32 = 100;
 /// Icon pixels asked for; the menu scales them to its rows.
 const ICON_PIXELS: u32 = 32;
@@ -87,6 +88,7 @@ pub(crate) struct Request {
     window_gap: u32,
     notification_center: bool,
     app_switcher: bool,
+    desktop_stacks: bool,
 }
 
 /// Something that ends what the user is doing, or pauses it.
@@ -280,6 +282,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
         window_gap,
         notification_center,
         app_switcher,
+        desktop_stacks,
     } = request;
     let below = |items: &[MenuItem]| match spring {
         Some(origin) => menu::show_springing(&gfx, owner, items, anchor, look, origin),
@@ -312,7 +315,12 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
     if app_switcher {
         items.insert(4, MenuItem::action(APP_SWITCHER, text().desktop_switcher));
     }
+    if desktop_stacks {
+        items.insert(4, MenuItem::action(DESKTOP_STACKS, text().desktop_stacks));
+    }
     match below(&items)? {
+        DESKTOP_STACKS => super::desktop_stacks::request(&gfx, owner, anchor, look),
+
         APP_SWITCHER => super::desktop_switcher::show(&gfx, owner, anchor, look, &shown),
 
         NOTIFICATION_CENTER => {
@@ -460,6 +468,9 @@ impl App {
                 && !crate::recovery::desktop_expansion_disabled(),
             window_gap: self.config.desktop_window_gap,
             window_management: self.config.desktop_window_management
+                && self.config.desktop_experience
+                && !crate::recovery::desktop_expansion_disabled(),
+            desktop_stacks: self.config.desktop_stacks
                 && self.config.desktop_experience
                 && !crate::recovery::desktop_expansion_disabled(),
             app_switcher: self.config.desktop_app_switcher
