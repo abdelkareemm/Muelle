@@ -1,4 +1,8 @@
 {
+  "desktopClock": "桌面时钟",
+  "desktopClockHint": "可拖动的Muelle风格时钟，自动保存位置。",
+  "desktopClockSize": "时钟大小",
+  "desktopClockReset": "重置时钟位置",
   "desktopStacks": "桌面叠放",
   "desktopStacksHint": "从系统菜单按类别浏览桌面文件，不移动文件。",
   "desktopControlCenterShortcut": "控制中心快捷键",

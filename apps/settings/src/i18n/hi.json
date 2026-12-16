@@ -1,4 +1,8 @@
 {
+  "desktopClock": "डेस्कटॉप घड़ी",
+  "desktopClockHint": "Muelle शैली की खींचने योग्य घड़ी। स्थिति सहेजी जाती है।",
+  "desktopClockSize": "घड़ी का आकार",
+  "desktopClockReset": "घड़ी की स्थिति रीसेट करें",
   "desktopStacks": "डेस्कटॉप स्टैक",
   "desktopStacksHint": "फ़ाइलों को स्थानांतरित किए बिना सिस्टम मेनू से श्रेणी के अनुसार देखें।",
   "desktopControlCenterShortcut": "नियंत्रण केंद्र शॉर्टकट",

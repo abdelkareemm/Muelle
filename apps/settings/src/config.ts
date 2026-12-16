@@ -185,6 +185,10 @@ export interface Config {
   desktopAppSwitcher: boolean;
   desktopHotCorner: boolean;
   desktopStacks: boolean;
+  desktopClock: boolean;
+  desktopClockX: number;
+  desktopClockY: number;
+  desktopClockSize: number;
   desktopNotificationCenter: boolean;
   menuBarAutoHide: boolean;
   menuBarSmartHide?: boolean;

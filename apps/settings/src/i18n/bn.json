@@ -1,4 +1,8 @@
 {
+  "desktopClock": "ডেস্কটপ ঘড়ি",
+  "desktopClockHint": "Muelle শৈলীর টেনে সরানো যায় এমন ঘড়ি। অবস্থান সংরক্ষিত থাকে।",
+  "desktopClockSize": "ঘড়ির আকার",
+  "desktopClockReset": "অবস্থান রিসেট করুন",
   "desktopStacks": "ডেস্কটপ স্ট্যাক",
   "desktopStacksHint": "ফাইল না সরিয়ে বিভাগ অনুযায়ী ডেস্কটপ ফাইল দেখুন।",
   "desktopControlCenterShortcut": "নিয়ন্ত্রণ কেন্দ্র শর্টকাট",

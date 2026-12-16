@@ -1,4 +1,8 @@
 {
+  "desktopClock": "Часы рабочего стола",
+  "desktopClockHint": "Перетаскиваемые часы в стиле Muelle с сохранением положения.",
+  "desktopClockSize": "Размер часов",
+  "desktopClockReset": "Сбросить положение",
   "desktopStacks": "Стопки рабочего стола",
   "desktopStacksHint": "Просматривайте файлы рабочего стола по категориям без перемещения.",
   "desktopControlCenterShortcut": "Сочетание для Пункта управления",

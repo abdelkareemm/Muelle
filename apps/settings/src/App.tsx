@@ -1023,6 +1023,19 @@ export function App() {
                   <Toggle label={t.desktopHotCorner} checked={config.desktopHotCorner ?? false}
                     onChange={(desktopHotCorner) => update({ desktopHotCorner })} />
                 </Row>
+                <Row label={t.desktopClock} hint={t.desktopClockHint}>
+                  <Toggle label={t.desktopClock} checked={config.desktopClock ?? false}
+                    onChange={(desktopClock) => update({ desktopClock })} />
+                </Row>
+                <SubRow label={t.desktopClockSize} open={config.desktopClock ?? false}>
+                  <Slider label={t.desktopClockSize} value={config.desktopClockSize ?? 160} min={80} max={400}
+                    onChange={(desktopClockSize) => update({ desktopClockSize })} />
+                </SubRow>
+                <SubRow label={t.desktopClockReset} open={config.desktopClock ?? false}>
+                  <button type="button" onClick={() => update({ desktopClockX: 40, desktopClockY: 80 })}>
+                    {t.desktopClockReset}
+                  </button>
+                </SubRow>
                 <Row label={t.desktopStacks} hint={t.desktopStacksHint}>
                   <Toggle label={t.desktopStacks} checked={config.desktopStacks ?? false}
                     onChange={(desktopStacks) => update({ desktopStacks })} />

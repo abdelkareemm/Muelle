@@ -137,6 +137,10 @@ pub struct Config {
     pub desktop_app_switcher: bool,
     pub desktop_hot_corner: bool,
     pub desktop_stacks: bool,
+    pub desktop_clock: bool,
+    pub desktop_clock_x: i32,
+    pub desktop_clock_y: i32,
+    pub desktop_clock_size: u32,
     pub desktop_notification_center: bool,
     /// Keep the menu bar off screen until the pointer touches the top edge.
     pub menu_bar_auto_hide: bool,
@@ -376,6 +380,7 @@ impl Config {
     /// Brings out-of-range values (a hand-edited file) back into range.
     #[must_use]
     pub fn sanitized(mut self) -> Self {
+        self.desktop_clock_size = self.desktop_clock_size.clamp(80, 400);
         self.desktop_control_center_shortcut =
             crate::Hotkey::parse(&self.desktop_control_center_shortcut)
                 .map(|key| key.describe())
@@ -577,6 +582,10 @@ impl Default for Config {
             desktop_app_switcher: false,
             desktop_hot_corner: false,
             desktop_stacks: false,
+            desktop_clock: false,
+            desktop_clock_x: 40,
+            desktop_clock_y: 80,
+            desktop_clock_size: 160,
             desktop_notification_center: false,
             menu_bar_auto_hide: false,
             menu_bar_smart_hide: false,

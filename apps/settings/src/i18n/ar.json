@@ -1,4 +1,8 @@
 {
+  "desktopClock": "ساعة سطح المكتب",
+  "desktopClockHint": "ساعة قابلة للسحب بمظهر Muelle مع حفظ موضعها.",
+  "desktopClockSize": "حجم الساعة",
+  "desktopClockReset": "إعادة تعيين الموضع",
   "desktopStacks": "حزم سطح المكتب",
   "desktopStacksHint": "تصفح ملفات سطح المكتب حسب الفئة دون نقلها.",
   "desktopControlCenterShortcut": "اختصار مركز التحكم",

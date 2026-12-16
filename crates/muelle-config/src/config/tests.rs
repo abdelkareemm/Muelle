@@ -765,3 +765,30 @@ fn desktop_stacks_is_opt_in_and_persists() -> Result<(), serde_json::Error> {
     );
     Ok(())
 }
+
+#[test]
+fn desktop_clock_is_opt_in_and_layout_validates() -> Result<(), serde_json::Error> {
+    let defaults = Config::default();
+    assert!(!defaults.desktop_clock);
+    assert_eq!(
+        (
+            defaults.desktop_clock_x,
+            defaults.desktop_clock_y,
+            defaults.desktop_clock_size
+        ),
+        (40, 80, 160)
+    );
+    let chosen: Config = serde_json::from_str(
+        r#"{"desktopClock":true,"desktopClockX":-1600,"desktopClockY":-100,"desktopClockSize":999}"#,
+    )?;
+    let chosen = chosen.sanitized();
+    assert_eq!(chosen.desktop_clock_size, 400);
+    assert_eq!(chosen.desktop_clock_x, -1600);
+    assert_eq!(
+        serde_json::from_str::<Config>(&serde_json::to_string(&chosen)?)?,
+        chosen
+    );
+    let tiny: Config = serde_json::from_str(r#"{"desktopClockSize":0}"#)?;
+    assert_eq!(tiny.sanitized().desktop_clock_size, 80);
+    Ok(())
+}

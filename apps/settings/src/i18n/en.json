@@ -1,4 +1,8 @@
 {
+  "desktopClock": "Desktop clock",
+  "desktopClockHint": "A draggable clock using the Muelle appearance. Its position is saved.",
+  "desktopClockSize": "Clock size",
+  "desktopClockReset": "Reset clock position",
   "desktopStacks": "Desktop Stacks",
   "desktopStacksHint": "Browse desktop files by category from the system menu without moving files.",
   "desktopControlCenterShortcut": "Control Center shortcut",

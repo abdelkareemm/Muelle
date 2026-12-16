@@ -1,4 +1,8 @@
 {
+  "desktopClock": "데스크톱 시계",
+  "desktopClockHint": "Muelle 모양의 드래그 가능한 시계입니다. 위치가 저장됩니다.",
+  "desktopClockSize": "시계 크기",
+  "desktopClockReset": "시계 위치 초기화",
   "desktopStacks": "데스크톱 스택",
   "desktopStacksHint": "파일을 이동하지 않고 시스템 메뉴에서 범주별로 찾아봅니다.",
   "desktopControlCenterShortcut": "제어 센터 단축키",

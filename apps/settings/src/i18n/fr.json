@@ -1,4 +1,8 @@
 {
+  "desktopClock": "Horloge du bureau",
+  "desktopClockHint": "Horloge déplaçable avec l’apparence de Muelle et position enregistrée.",
+  "desktopClockSize": "Taille de l’horloge",
+  "desktopClockReset": "Réinitialiser la position",
   "desktopStacks": "Piles du bureau",
   "desktopStacksHint": "Parcourez les fichiers du bureau par catégorie sans les déplacer.",
   "desktopControlCenterShortcut": "Raccourci du Centre de contrôle",

@@ -1,4 +1,8 @@
 {
+  "desktopClock": "Reloj de escritorio",
+  "desktopClockHint": "Reloj arrastrable con la apariencia de Muelle y posición guardada.",
+  "desktopClockSize": "Tamaño del reloj",
+  "desktopClockReset": "Restablecer posición",
   "desktopStacks": "Pilas de escritorio",
   "desktopStacksHint": "Explora archivos del escritorio por categoría desde el menú del sistema sin moverlos.",
   "desktopControlCenterShortcut": "Atajo del Centro de control",
