@@ -52,7 +52,7 @@ impl SaverState {
         // overwrite it. Windows can deliver both to each registered window.
         let _ = self
             .0
-            .try_update(Ordering::Relaxed, Ordering::Relaxed, |current| {
+            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |current| {
                 (next >= ENERGY_OFF || current < ENERGY_OFF).then_some(next)
             });
     }
