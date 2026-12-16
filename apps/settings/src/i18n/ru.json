@@ -1,4 +1,6 @@
 {
+  "desktopControlCenter": "Пункт управления",
+  "desktopControlCenterHint": "Добавляет настройки звука, питания и Windows в системное меню.",
   "dockApps": "Показываемые приложения",
   "dockAppsHint": "Закреплённые приложения доступны на всех экранах.",
   "dockAppsAll": "Со всех экранов",

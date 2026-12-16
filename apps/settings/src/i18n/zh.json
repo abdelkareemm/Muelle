@@ -1,4 +1,6 @@
 {
+  "desktopControlCenter": "控制中心",
+  "desktopControlCenterHint": "在系统菜单中添加音频、电源和 Windows 控制。",
   "dockApps": "显示的应用",
   "dockAppsHint": "固定的应用在所有屏幕上均可用。",
   "dockAppsAll": "来自所有屏幕",

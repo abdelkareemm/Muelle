@@ -1,4 +1,6 @@
 {
+  "desktopControlCenter": "Control Center",
+  "desktopControlCenterHint": "Adds audio, power and Windows controls to the system menu.",
   "dockApps": "Apps shown",
   "dockAppsHint": "Pinned apps stay available on every display.",
   "dockAppsAll": "From all displays",

@@ -1,4 +1,6 @@
 {
+  "desktopControlCenter": "Centro de control",
+  "desktopControlCenterHint": "Añade controles de audio, energía y Windows al menú del sistema.",
   "dockApps": "Apps que se muestran",
   "dockAppsHint": "Las apps fijadas siguen disponibles en todas las pantallas.",
   "dockAppsAll": "De todas las pantallas",

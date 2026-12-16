@@ -991,6 +991,10 @@ export function App() {
                     onChange={(menuBar) => update({ menuBar })}
                   />
                 </Row>
+                <Row label={t.desktopControlCenter} hint={t.desktopControlCenterHint}>
+                  <Toggle label={t.desktopControlCenter} checked={config.desktopControlCenter ?? false}
+                    onChange={(desktopControlCenter) => update({ desktopControlCenter })} />
+                </Row>
                 <SubRow label={t.menuBarHidingMode} stacked open={config.menuBar}>
                   <VisualChoices<DockHidingMode>
                     label={t.menuBarHidingMode}

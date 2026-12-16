@@ -177,6 +177,7 @@ export interface Config {
   clickShowsWindows: boolean;
   jumpLists: boolean;
   menuBar: boolean;
+  desktopControlCenter: boolean;
   menuBarAutoHide: boolean;
   menuBarSmartHide?: boolean;
   aiUsage: boolean;

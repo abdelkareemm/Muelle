@@ -1,4 +1,6 @@
 {
+  "desktopControlCenter": "مركز التحكم",
+  "desktopControlCenterHint": "يضيف عناصر التحكم بالصوت والطاقة وWindows إلى قائمة النظام.",
   "dockApps": "التطبيقات المعروضة",
   "dockAppsHint": "تبقى التطبيقات المثبتة متاحة على جميع الشاشات.",
   "dockAppsAll": "من جميع الشاشات",

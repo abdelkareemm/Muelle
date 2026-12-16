@@ -1,4 +1,6 @@
 {
+  "desktopControlCenter": "Centre de contrôle",
+  "desktopControlCenterHint": "Ajoute les commandes audio, alimentation et Windows au menu système.",
   "dockApps": "Applications affichées",
   "dockAppsHint": "Les apps épinglées restent disponibles sur tous les écrans.",
   "dockAppsAll": "De tous les écrans",

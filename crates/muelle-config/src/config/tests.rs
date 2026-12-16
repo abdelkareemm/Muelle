@@ -643,3 +643,14 @@ fn display_scope_preserves_older_defaults_and_round_trips_without_changing_other
     );
     Ok(())
 }
+
+#[test]
+fn control_center_is_opt_in_and_survives_roundtrip() -> Result<(), serde_json::Error> {
+    assert!(!Config::default().desktop_control_center);
+    assert!(!serde_json::from_str::<Config>("{}")?.desktop_control_center);
+    let chosen: Config = serde_json::from_str(r#"{"desktopControlCenter":true}"#)?;
+    assert!(chosen.desktop_control_center);
+    let saved: Config = serde_json::from_str(&serde_json::to_string(&chosen)?)?;
+    assert_eq!(saved, chosen);
+    Ok(())
+}
