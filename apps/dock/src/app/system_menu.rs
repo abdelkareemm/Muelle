@@ -314,7 +314,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
                 .collect();
             if let Some(index) = below(&rows).and_then(|id| id.checked_sub(1))
                 && let Some((_, placement)) = choices.get(index as usize)
-                && desktop_windows::place(front, *placement, 8).is_err()
+                && desktop_windows::place(HWND(front as *mut _), *placement, 8).is_err()
             {
                 shell_work::notify_not_started();
             }
