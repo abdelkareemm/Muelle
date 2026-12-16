@@ -345,6 +345,10 @@ impl Sources {
         }
     }
     pub fn complete(&mut self, response: Completed) -> Option<String> {
+        self.complete_at(response, Instant::now())
+    }
+
+    fn complete_at(&mut self, response: Completed, now: Instant) -> Option<String> {
         if self.in_flight.as_ref().is_some_and(|(path, generation)| {
             *path == response.path && *generation == response.generation
         }) {
@@ -357,7 +361,6 @@ impl Sources {
             .entries
             .get_mut(&response.path)
             .filter(|entry| entry.generation == response.generation)?;
-        let now = Instant::now();
         let previous = std::mem::take(&mut entry.devices);
         let failed = response.result.is_err();
         let mut diagnostic = None;
@@ -710,15 +713,13 @@ mod tests {
         }])));
         assert_eq!(sources.devices().count(), 1);
         assert_eq!(sources.devices().next().and_then(|d| d.percent), Some(85));
-        // Past the grace period it is gone.
-        if let Some(entry) = sources.entries.get_mut(&key) {
-            for held in &mut entry.devices {
-                held.seen = Instant::now()
-                    .checked_sub(RECEIVER_GRACE + Duration::from_secs(1))
-                    .unwrap_or(held.seen);
-            }
-        }
-        sources.complete(done(Ok(Vec::new())));
+        // Advance the query clock instead of subtracting from Windows uptime:
+        // a machine booted less than RECEIVER_GRACE ago cannot represent that
+        // earlier Instant, and checked_sub would silently retain the fresh time.
+        sources.complete_at(
+            done(Ok(Vec::new())),
+            Instant::now() + RECEIVER_GRACE + Duration::from_secs(1),
+        );
         assert_eq!(sources.devices().count(), 0);
     }
 
