@@ -80,7 +80,7 @@ pub fn place(
     // SAFETY: Handles and rectangles come from Windows; no borrowed pointers escape.
     unsafe {
         if window.0.is_null() {
-            return Err(windows::core::Error::from_win32());
+            return Err(windows::core::Error::from_thread());
         }
         if placement == Placement::Maximize {
             let _ = ShowWindow(window, SW_MAXIMIZE);
@@ -96,7 +96,7 @@ pub fn place(
             ..Default::default()
         };
         if !GetMonitorInfoW(monitor, &mut info).as_bool() {
-            return Err(windows::core::Error::from_win32());
+            return Err(windows::core::Error::from_thread());
         }
         if IsZoomed(window).as_bool() {
             let _ = ShowWindow(window, SW_RESTORE);
