@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "नियंत्रण केंद्र शॉर्टकट",
+  "desktopControlCenterShortcutHint": "जैसे Ctrl+Alt+C। अमान्य शॉर्टकट रीसेट होते हैं; उपयोग में शॉर्टकट अपने ऐप के पास रहते हैं।",
   "desktopWindowGap": "विंडो अंतर",
   "desktopAppSwitcher": "ऐप स्विचर",
   "desktopAppSwitcherHint": "सिस्टम मेनू में ऐप बदलना जोड़ता है; Alt+Tab बना रहता है।",

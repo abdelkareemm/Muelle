@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "Сочетание для Пункта управления",
+  "desktopControlCenterShortcutHint": "Например Ctrl+Alt+C. Недопустимые сочетания сбрасываются; занятые остаются у владельца.",
   "desktopWindowGap": "Отступ окон",
   "desktopAppSwitcher": "Переключатель приложений",
   "desktopAppSwitcherHint": "Добавляет переключение приложений в системное меню; сохраняет Alt+Tab.",

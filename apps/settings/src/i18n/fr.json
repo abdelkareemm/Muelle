@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "Raccourci du Centre de contrôle",
+  "desktopControlCenterShortcutHint": "Par exemple Ctrl+Alt+C. Les raccourcis invalides sont réinitialisés ; ceux déjà utilisés restent à leur propriétaire.",
   "desktopWindowGap": "Espacement des fenêtres",
   "desktopAppSwitcher": "Sélecteur d’applications",
   "desktopAppSwitcherHint": "Ajoute le sélecteur au menu système ; conserve Alt+Tab.",

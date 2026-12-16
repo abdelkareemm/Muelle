@@ -999,6 +999,14 @@ export function App() {
                   <Toggle label={t.desktopControlCenter} checked={config.desktopControlCenter ?? false}
                     onChange={(desktopControlCenter) => update({ desktopControlCenter })} />
                 </Row>
+                <Row label={t.desktopControlCenterShortcut} hint={t.desktopControlCenterShortcutHint}>
+                  <input className="text-input" dir="ltr" spellCheck={false}
+                    aria-label={t.desktopControlCenterShortcut}
+                    key={config.desktopControlCenterShortcut ?? "Ctrl+Alt+C"}
+                    defaultValue={config.desktopControlCenterShortcut ?? "Ctrl+Alt+C"}
+                    onBlur={(event) => update({ desktopControlCenterShortcut: event.currentTarget.value })}
+                    onKeyDown={(event) => { if (event.key === "Enter") event.currentTarget.blur(); }} />
+                </Row>
                 <Row label={t.desktopWindowManagement} hint={t.desktopWindowManagementHint}>
                   <Toggle label={t.desktopWindowManagement} checked={config.desktopWindowManagement ?? false}
                     onChange={(desktopWindowManagement) => update({ desktopWindowManagement })} />

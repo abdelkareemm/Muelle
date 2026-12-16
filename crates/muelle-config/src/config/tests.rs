@@ -725,3 +725,30 @@ fn desktop_window_gap_validates_and_switcher_is_opt_in() -> Result<(), serde_jso
     assert!(serde_json::from_str::<Config>(r#"{"desktopWindowGap":"wide"}"#).is_err());
     Ok(())
 }
+
+#[test]
+fn control_center_shortcut_uses_safe_parser_and_persists() -> Result<(), serde_json::Error> {
+    assert_eq!(
+        Config::default().desktop_control_center_shortcut,
+        "Ctrl+Alt+C"
+    );
+    for text in ["", "A", "Alt+F4", "garbage"] {
+        let chosen: Config =
+            serde_json::from_value(serde_json::json!({"desktopControlCenterShortcut":text}))?;
+        assert_eq!(
+            chosen.sanitized().desktop_control_center_shortcut,
+            "Ctrl+Alt+C"
+        );
+    }
+    let chosen: Config =
+        serde_json::from_str(r#"{"desktopControlCenterShortcut":"Ctrl+Shift+K"}"#)?;
+    assert_eq!(
+        chosen.clone().sanitized().desktop_control_center_shortcut,
+        "Ctrl+Shift+K"
+    );
+    assert_eq!(
+        serde_json::from_str::<Config>(&serde_json::to_string(&chosen)?)?,
+        chosen
+    );
+    Ok(())
+}

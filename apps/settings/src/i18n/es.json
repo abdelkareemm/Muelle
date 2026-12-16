@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "Atajo del Centro de control",
+  "desktopControlCenterShortcutHint": "Por ejemplo Ctrl+Alt+C. Los atajos no válidos se restablecen; los ocupados conservan su propietario.",
   "desktopWindowGap": "Separación de ventanas",
   "desktopAppSwitcher": "Selector de aplicaciones",
   "desktopAppSwitcherHint": "Añade selección de aplicaciones al menú del sistema; conserva Alt+Tab.",

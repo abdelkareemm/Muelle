@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "নিয়ন্ত্রণ কেন্দ্র শর্টকাট",
+  "desktopControlCenterShortcutHint": "যেমন Ctrl+Alt+C। অবৈধ শর্টকাট রিসেট হয়; ব্যবহৃত শর্টকাট তার অ্যাপের থাকে।",
   "desktopWindowGap": "উইন্ডোর ফাঁক",
   "desktopAppSwitcher": "অ্যাপ পরিবর্তক",
   "desktopAppSwitcherHint": "সিস্টেম মেনুতে অ্যাপ পরিবর্তন যোগ করে; Alt+Tab অক্ষুণ্ণ রাখে।",

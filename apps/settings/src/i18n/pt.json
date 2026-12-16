@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "Atalho da Central de controle",
+  "desktopControlCenterShortcutHint": "Por exemplo Ctrl+Alt+C. Atalhos inválidos são redefinidos; os ocupados permanecem com seu proprietário.",
   "desktopWindowGap": "Espaço entre janelas",
   "desktopAppSwitcher": "Seletor de aplicativos",
   "desktopAppSwitcherHint": "Adiciona troca de aplicativos ao menu do sistema; mantém Alt+Tab.",

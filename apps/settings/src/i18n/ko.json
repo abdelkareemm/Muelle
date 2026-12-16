@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "제어 센터 단축키",
+  "desktopControlCenterShortcutHint": "예: Ctrl+Alt+C. 잘못된 단축키는 기본값으로 재설정되며 사용 중인 단축키는 유지됩니다.",
   "desktopWindowGap": "창 배치 간격",
   "desktopAppSwitcher": "앱 전환기",
   "desktopAppSwitcherHint": "시스템 메뉴에 앱 전환을 추가하며 기본 Alt+Tab을 유지합니다.",

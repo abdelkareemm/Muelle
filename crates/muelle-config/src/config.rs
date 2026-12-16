@@ -131,6 +131,7 @@ pub struct Config {
     /// Opt-in themed Control Center in the system menu.
     pub desktop_experience: bool,
     pub desktop_control_center: bool,
+    pub desktop_control_center_shortcut: String,
     pub desktop_window_management: bool,
     pub desktop_window_gap: u32,
     pub desktop_app_switcher: bool,
@@ -374,6 +375,10 @@ impl Config {
     /// Brings out-of-range values (a hand-edited file) back into range.
     #[must_use]
     pub fn sanitized(mut self) -> Self {
+        self.desktop_control_center_shortcut =
+            crate::Hotkey::parse(&self.desktop_control_center_shortcut)
+                .map(|key| key.describe())
+                .unwrap_or_else(|| "Ctrl+Alt+C".into());
         self.desktop_window_gap = self.desktop_window_gap.min(128);
         self.icon_size = self.icon_size.clamp(ICON_SIZE_RANGE.0, ICON_SIZE_RANGE.1);
         self.icon_tile_scale = self
@@ -565,6 +570,7 @@ impl Default for Config {
             menu_bar: true,
             desktop_experience: false,
             desktop_control_center: false,
+            desktop_control_center_shortcut: "Ctrl+Alt+C".into(),
             desktop_window_management: false,
             desktop_window_gap: 8,
             desktop_app_switcher: false,

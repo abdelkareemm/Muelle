@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "Control Center shortcut",
+  "desktopControlCenterShortcutHint": "For example Ctrl+Alt+C. Invalid shortcuts reset to this default; shortcuts already in use remain with their owner.",
   "desktopWindowGap": "Window layout gap",
   "desktopAppSwitcher": "Application switcher",
   "desktopAppSwitcherHint": "Adds application switching to the system menu; preserves native Alt+Tab.",

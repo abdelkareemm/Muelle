@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "اختصار مركز التحكم",
+  "desktopControlCenterShortcutHint": "مثلاً Ctrl+Alt+C. تعاد الاختصارات غير الصالحة إلى الافتراضي؛ تبقى المستخدمة لمالكها.",
   "desktopWindowGap": "تباعد النوافذ",
   "desktopAppSwitcher": "مبدل التطبيقات",
   "desktopAppSwitcherHint": "يضيف تبديل التطبيقات إلى قائمة النظام ويحافظ على Alt+Tab.",

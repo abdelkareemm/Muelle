@@ -1,4 +1,6 @@
 {
+  "desktopControlCenterShortcut": "控制中心快捷键",
+  "desktopControlCenterShortcutHint": "例如Ctrl+Alt+C。无效快捷键恢复默认值；已占用的快捷键保留给原应用。",
   "desktopWindowGap": "窗口布局间距",
   "desktopAppSwitcher": "应用切换器",
   "desktopAppSwitcherHint": "在系统菜单中添加应用切换；保留原生Alt+Tab。",

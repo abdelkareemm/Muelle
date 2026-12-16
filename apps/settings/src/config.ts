@@ -179,6 +179,7 @@ export interface Config {
   menuBar: boolean;
   desktopExperience: boolean;
   desktopControlCenter: boolean;
+  desktopControlCenterShortcut: string;
   desktopWindowManagement: boolean;
   desktopWindowGap: number;
   desktopAppSwitcher: boolean;
