@@ -141,10 +141,36 @@ pub(super) fn control_center(
             .enumerate()
             .map(|(i, (_, _))| MenuItem::action(1000 + i as u32, strings::text().control_pages[i])),
     );
+    items.push(MenuItem::Separator);
+    items.extend([
+        MenuItem::action(2000, "Task View — Windows"),
+        MenuItem::action(2001, "Notification Center — Windows"),
+        MenuItem::action(2002, "Calendar — Windows"),
+        MenuItem::action(2003, "Screenshot — Windows Snipping Tool"),
+        MenuItem::action(2004, "Widgets — Windows"),
+    ]);
     let Some(command) = menu::show_below(gfx, owner, &items, anchor, look) else {
         return;
     };
-    if command >= 1000 {
+    if command >= 2000 {
+        use muelle_shell::launcher;
+        match command {
+            2000 => launcher::open_task_view(),
+            2001 => launcher::open_notifications(),
+            2002 => launcher::open_calendar(),
+            2003 => {
+                if shell_work::dispatch(ShellAction::Open {
+                    id: "ms-screenclip:".into(),
+                })
+                .is_err()
+                {
+                    shell_work::notify_not_started();
+                }
+            }
+            2004 => launcher::open_widgets(),
+            _ => {}
+        }
+    } else if command >= 1000 {
         if let Some((_, page)) = PAGES.get((command - 1000) as usize) {
             let _ = shell_work::dispatch(ShellAction::Open { id: (*page).into() });
         }

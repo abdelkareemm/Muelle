@@ -81,6 +81,7 @@ pub(crate) struct Request {
     /// The window in front.
     front: isize,
     control_center: bool,
+    window_management: bool,
 }
 
 /// Something that ends what the user is doing, or pauses it.
@@ -270,6 +271,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
         shown,
         front,
         control_center,
+        window_management,
     } = request;
     let below = |items: &[MenuItem]| match spring {
         Some(origin) => menu::show_springing(&gfx, owner, items, anchor, look, origin),
@@ -289,7 +291,9 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
     let mut items = main_items(front_name);
     if control_center {
         items.insert(4, MenuItem::action(CONTROL_CENTER, text().control_center));
-        items.insert(5, MenuItem::action(WINDOW_LAYOUT, text().window_layout));
+    }
+    if window_management {
+        items.insert(4, MenuItem::action(WINDOW_LAYOUT, text().window_layout));
     }
     match below(&items)? {
         WINDOW_LAYOUT => {
@@ -413,6 +417,7 @@ impl App {
             shown: self.windows.clone(),
             front,
             control_center: self.config.desktop_control_center,
+            window_management: self.config.desktop_window_management,
         })))
     }
 
