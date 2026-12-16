@@ -69,13 +69,11 @@ impl App {
             temperature_unit: self.config.weather_temperature_unit,
             style: muelle_config::WeatherStyle::Glass,
         };
-        let face = crate::clock::Face::now(false);
         let result = match self.desktop_widget.card.as_mut() {
             Some(card) if card.key == key => Ok(()),
-            Some(card) => card.update(&self.gfx, key, &face),
-            None => {
-                Card::new(&self.gfx, key, &face).map(|card| self.desktop_widget.card = Some(card))
-            }
+            Some(card) => card.update(&self.gfx, key, &crate::clock::Face::now(false)),
+            None => Card::new(&self.gfx, key, &crate::clock::Face::now(false))
+                .map(|card| self.desktop_widget.card = Some(card)),
         };
         if result.is_err() {
             self.desktop_widget.card = None;
