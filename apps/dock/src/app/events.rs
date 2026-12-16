@@ -821,7 +821,9 @@ pub(super) unsafe extern "system" fn wndproc(
     l: LPARAM,
 ) -> LRESULT {
     match msg {
-        super::desktop_stacks::READY => { super::desktop_stacks::ready(); }
+        super::desktop_stacks::READY => {
+            super::desktop_stacks::ready();
+        }
         0x0312 if w.0 == crate::desktop_shortcuts::CONTROL_CENTER => {
             let mut request = None;
             with_app("Control Center shortcut", |app| {
