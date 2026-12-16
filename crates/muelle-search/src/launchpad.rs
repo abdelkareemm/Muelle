@@ -332,7 +332,9 @@ pub fn all_apps<'a>(entries: impl IntoIterator<Item = &'a Entry>) -> Vec<Entry> 
         .cloned()
         .collect();
     apps.sort_by_key(|e| e.name.to_lowercase());
-    apps.dedup_by(|a, b| a.target.eq_ignore_ascii_case(&b.target));
+    // Aliases need not be adjacent after sorting by display name.
+    let mut seen = std::collections::HashSet::new();
+    apps.retain(|entry| seen.insert(entry.target.to_ascii_lowercase()));
     apps
 }
 
@@ -462,6 +464,23 @@ pub fn recent_files(limit: usize) -> Vec<Entry> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn catalog_deduplicates_nonadjacent_aliases_without_merging_distinct_apps() {
+        let entries = [
+            Entry::new(Kind::App, "Alpha", "shell:AppsFolder\\Example"),
+            Entry::new(Kind::App, "Middle", "shell:AppsFolder\\Other"),
+            Entry::new(Kind::App, "Zulu", "SHELL:APPSFOLDER\\EXAMPLE"),
+            Entry::new(Kind::App, "Middle", "shell:AppsFolder\\Distinct"),
+            Entry::new(Kind::App, "Uninstall Example", "remove.exe"),
+            Entry::new(Kind::File, "Document", "document.txt"),
+        ];
+        let apps = all_apps(&entries);
+        assert_eq!(apps.len(), 3);
+        assert_eq!(apps[0].name, "Alpha");
+        assert_eq!(apps[1].target, entries[1].target);
+        assert_eq!(apps[2].target, entries[3].target);
+    }
 
     #[test]
     fn twelve_pins_take_two_rows_and_the_footer_stays_above_the_dock() {

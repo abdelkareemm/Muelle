@@ -10,12 +10,16 @@ copia la sección de la versión que se publica a la release de GitHub.
 
 ### English
 
+- Launchpad removes duplicate application aliases even when their names sort apart.
+
 - Search can be typed in with an input method such as Microsoft Vietnamese
   Telex: the word being composed shows in the search box as it is typed, and
   the results follow it, instead of nothing showing until the word was
   finished.
 
 ### Español
+
+- Launchpad elimina alias duplicados aunque sus nombres no queden consecutivos.
 
 - Se puede escribir en la búsqueda con un método de entrada como el telex
   vietnamita de Microsoft: la palabra que se compone aparece en el cuadro de
