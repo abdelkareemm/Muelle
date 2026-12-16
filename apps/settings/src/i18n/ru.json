@@ -1,6 +1,6 @@
 {
-  "desktopExperience": "Desktop experience",
-  "desktopExperienceHint": "Enable optional desktop modules below. Turning this off preserves their preferences.",
+  "desktopExperience": "Рабочий стол",
+  "desktopExperienceHint": "Включает дополнительные модули ниже. Отключение сохраняет настройки.",
   "desktopNotificationCenter": "Центр уведомлений",
   "desktopNotificationCenterHint": "Добавляет уведомления и панель Windows в системное меню.",
   "desktopHotCorner": "Активный угол рабочего стола",

@@ -1,6 +1,6 @@
 {
-  "desktopExperience": "Desktop experience",
-  "desktopExperienceHint": "Enable optional desktop modules below. Turning this off preserves their preferences.",
+  "desktopExperience": "تجربة سطح المكتب",
+  "desktopExperienceHint": "فعّل الوحدات الاختيارية أدناه. إيقافها يحفظ التفضيلات.",
   "desktopNotificationCenter": "مركز الإشعارات",
   "desktopNotificationCenterHint": "يضيف الإشعارات ولوحة Windows إلى قائمة النظام.",
   "desktopHotCorner": "زاوية إظهار سطح المكتب",

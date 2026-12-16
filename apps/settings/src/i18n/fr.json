@@ -1,6 +1,6 @@
 {
-  "desktopExperience": "Desktop experience",
-  "desktopExperienceHint": "Enable optional desktop modules below. Turning this off preserves their preferences.",
+  "desktopExperience": "Expérience de bureau",
+  "desktopExperienceHint": "Active les modules facultatifs ci-dessous. Les préférences sont conservées à l’arrêt.",
   "desktopNotificationCenter": "Centre de notifications",
   "desktopNotificationCenterHint": "Ajoute les notifications et le panneau Windows au menu système.",
   "desktopHotCorner": "Coin actif du bureau",
