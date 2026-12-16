@@ -51,6 +51,7 @@ const RESTART: u32 = 10;
 const SHUT_DOWN: u32 = 11;
 const CONTROL_CENTER: u32 = 12;
 const WINDOW_LAYOUT: u32 = 13;
+const NOTIFICATION_CENTER: u32 = 14;
 const FIRST_APP: u32 = 100;
 /// Icon pixels asked for; the menu scales them to its rows.
 const ICON_PIXELS: u32 = 32;
@@ -82,6 +83,7 @@ pub(crate) struct Request {
     front: isize,
     control_center: bool,
     window_management: bool,
+    notification_center: bool,
 }
 
 /// Something that ends what the user is doing, or pauses it.
@@ -272,6 +274,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
         front,
         control_center,
         window_management,
+        notification_center,
     } = request;
     let below = |items: &[MenuItem]| match spring {
         Some(origin) => menu::show_springing(&gfx, owner, items, anchor, look, origin),
@@ -295,7 +298,39 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
     if window_management {
         items.insert(4, MenuItem::action(WINDOW_LAYOUT, text().window_layout));
     }
+    if notification_center {
+        items.insert(
+            4,
+            MenuItem::action(NOTIFICATION_CENTER, "Notification Center"),
+        );
+    }
     match below(&items)? {
+        NOTIFICATION_CENTER => {
+            use muelle_shell::notifications::{self, Access};
+            let status = match notifications::access() {
+                Access::Unavailable => {
+                    "Notification mirroring unavailable: this install lacks Windows access."
+                }
+                Access::NotRequested => "Notification access has not been granted.",
+                Access::Denied => {
+                    "Notification access denied. Native notifications remain available."
+                }
+                Access::Allowed => {
+                    "Windows notification access allowed. Native center retains all actions."
+                }
+            };
+            let rows = [
+                MenuItem::Header(status.into()),
+                MenuItem::action(1, "Open Windows Notification Center"),
+                MenuItem::action(2, "Notification privacy — Windows settings"),
+            ];
+            match below(&rows) {
+                Some(1) => muelle_shell::launcher::open_notifications(),
+                Some(2) => return open("ms-settings:privacy-notifications"),
+                _ => {}
+            }
+        }
+
         WINDOW_LAYOUT => {
             use muelle_shell::desktop_windows::{self, Placement};
             let choices = [
@@ -418,6 +453,7 @@ impl App {
             front,
             control_center: self.config.desktop_control_center,
             window_management: self.config.desktop_window_management,
+            notification_center: self.config.desktop_notification_center,
         })))
     }
 
