@@ -202,7 +202,12 @@ pub(super) fn control_center(
     } else if let Some(delta) = volume_command(command) {
         with_app("adjust control center volume", |app| {
             if let Some(bar) = &mut app.menubar {
-                bar.desktop_adjust_volume(delta)?;
+                if let Err(error) = bar.desktop_adjust_volume(delta) {
+                    shell_work::notify_not_started();
+                    return Err(error);
+                }
+            } else {
+                shell_work::notify_not_started();
             }
             Ok(())
         });
