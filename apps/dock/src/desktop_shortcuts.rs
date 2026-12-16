@@ -23,14 +23,7 @@ pub(crate) fn stop() {
 }
 
 pub(crate) fn sync(window: HWND, config: &Config) {
-    let desired = if config.desktop_experience
-        && config.desktop_control_center
-        && !crate::recovery::desktop_expansion_disabled()
-    {
-        Hotkey::parse(&config.desktop_control_center_shortcut)
-    } else {
-        None
-    };
+    let desired = shortcut(config, crate::recovery::desktop_expansion_disabled());
     let unchanged =
         REGISTERED.with_borrow(|current| *current == desired.map(|key| (window.0 as isize, key)));
     if unchanged {
@@ -54,5 +47,36 @@ pub(crate) fn sync(window: HWND, config: &Config) {
                 "Control Center shortcut unavailable; existing shortcut owner retained",
             );
         }
+    }
+}
+
+fn shortcut(config: &Config, recovery: bool) -> Option<Hotkey> {
+    if config.desktop_experience && config.desktop_control_center && !recovery {
+        Hotkey::parse(&config.desktop_control_center_shortcut)
+    } else {
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn master_feature_recovery_and_invalid_configuration_release_ownership() {
+        let mut config = Config {
+            desktop_experience: true,
+            desktop_control_center: true,
+            ..Config::default()
+        };
+        assert_eq!(shortcut(&config, false), Hotkey::parse("Ctrl+Alt+C"));
+        assert_eq!(shortcut(&config, true), None);
+        config.desktop_experience = false;
+        assert_eq!(shortcut(&config, false), None);
+        config.desktop_experience = true;
+        config.desktop_control_center = false;
+        assert_eq!(shortcut(&config, false), None);
+        config.desktop_control_center = true;
+        config.desktop_control_center_shortcut = "Alt+F4".into();
+        assert_eq!(shortcut(&config, false), None);
     }
 }
