@@ -462,6 +462,9 @@ impl App {
             window_management: self.config.desktop_window_management
                 && self.config.desktop_experience
                 && !crate::recovery::desktop_expansion_disabled(),
+            app_switcher: self.config.desktop_app_switcher
+                && self.config.desktop_experience
+                && !crate::recovery::desktop_expansion_disabled(),
             notification_center: self.config.desktop_notification_center
                 && self.config.desktop_experience
                 && !crate::recovery::desktop_expansion_disabled(),
