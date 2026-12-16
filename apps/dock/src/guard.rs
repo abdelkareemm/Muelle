@@ -226,6 +226,9 @@ fn spawn_detached(
     spawn_with_breakaway(|flags| {
         let mut command = Command::new(exe);
         command.args([flag, &pid.to_string()]);
+        if crate::recovery::desktop_expansion_disabled() {
+            command.arg("--safe-desktop");
+        }
         if recovered {
             command.arg(crate::recovery::RECOVERED_FLAG);
         }
@@ -320,7 +323,11 @@ pub fn run(pid: u32, recovered: bool) -> Result<()> {
     // A logoff/shutdown must not start a replacement during session teardown.
     if restart && unsafe { GetSystemMetrics(SM_SHUTTINGDOWN) } == 0 {
         let exe = env::current_exe().context("no se pudo localizar muelle.exe")?;
-        Command::new(exe)
+        let mut command = Command::new(exe);
+        if crate::recovery::desktop_expansion_disabled() {
+            command.arg("--safe-desktop");
+        }
+        command
             .arg(crate::recovery::RECOVERED_FLAG)
             // The guard runs at IDLE priority; the replacement UI must not
             // inherit it or its animations/startup would be starved under load.
