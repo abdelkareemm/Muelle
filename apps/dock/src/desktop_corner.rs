@@ -14,14 +14,17 @@ use windows::{
         Foundation::{COLORREF, HWND, LPARAM, LRESULT, POINT, RECT, WPARAM},
         System::LibraryLoader::GetModuleHandleW,
         UI::{
-            Input::KeyboardAndMouse::{GetCapture, ReleaseCapture, SetCapture},
+            Input::KeyboardAndMouse::{
+                GetCapture, ReleaseCapture, SetCapture, TME_CANCEL, TME_HOVER, TME_LEAVE,
+                TRACKMOUSEEVENT, TrackMouseEvent,
+            },
             WindowsAndMessaging::{
                 CreateWindowExW, DefWindowProcW, DestroyWindow, GetCursorPos, GetWindowRect,
                 HWND_TOPMOST, IDC_ARROW, LWA_ALPHA, LoadCursorW, MA_NOACTIVATE, RegisterClassW,
                 SWP_HIDEWINDOW, SWP_NOACTIVATE, SWP_SHOWWINDOW, SetLayeredWindowAttributes,
                 SetWindowPos, WINDOW_EX_STYLE, WM_CAPTURECHANGED, WM_LBUTTONDOWN, WM_LBUTTONUP,
-                WM_MOUSEACTIVATE, WNDCLASSW, WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW,
-                WS_EX_TOPMOST, WS_POPUP,
+                WM_MOUSEACTIVATE, WM_MOUSEHOVER, WM_MOUSELEAVE, WM_MOUSEMOVE, WNDCLASSW,
+                WS_EX_LAYERED, WS_EX_NOACTIVATE, WS_EX_TOOLWINDOW, WS_EX_TOPMOST, WS_POPUP,
             },
         },
     },
@@ -37,6 +40,9 @@ const MIN_CORNER_PX: i32 = 4;
 
 const CORNER_EX_STYLE: WINDOW_EX_STYLE =
     WINDOW_EX_STYLE(WS_EX_LAYERED.0 | WS_EX_TOPMOST.0 | WS_EX_TOOLWINDOW.0 | WS_EX_NOACTIVATE.0);
+
+static HOVER_ENABLED: AtomicBool = AtomicBool::new(false);
+static TRACKING: AtomicBool = AtomicBool::new(false);
 
 static PRESSED: AtomicBool = AtomicBool::new(false);
 
@@ -83,6 +89,13 @@ impl DesktopCorner {
         })
     }
 
+    /// Optional delayed activation uses Windows hover tracking, not a poller.
+    pub fn set_hover(&self, enabled: bool) {
+        if HOVER_ENABLED.swap(enabled, Ordering::Relaxed) != enabled || !enabled {
+            cancel_hover(self.hwnd);
+        }
+    }
+
     /// Updates the corner's bounds and visibility. When `visible` is `false`
     /// (for example while a fullscreen app covers the primary display), the
     /// window is hidden so it never intercepts clicks.
@@ -92,6 +105,7 @@ impl DesktopCorner {
             return Ok(());
         }
         if !visible {
+            cancel_hover(self.hwnd);
             PRESSED.store(false, Ordering::Relaxed);
         }
         let show = if visible {
@@ -149,6 +163,8 @@ impl DesktopCorner {
 
 impl Drop for DesktopCorner {
     fn drop(&mut self) {
+        HOVER_ENABLED.store(false, Ordering::Relaxed);
+        cancel_hover(self.hwnd);
         PRESSED.store(false, Ordering::Relaxed);
         // SAFETY: Releases capture if held by this window and destroys our HWND.
         unsafe {
@@ -185,10 +201,44 @@ fn contains(rect: RECT, point: POINT) -> bool {
     point.x >= rect.left && point.x < rect.right && point.y >= rect.top && point.y < rect.bottom
 }
 
+fn cancel_hover(hwnd: HWND) {
+    TRACKING.store(false, Ordering::Relaxed);
+    let mut tracking = TRACKMOUSEEVENT {
+        cbSize: std::mem::size_of::<TRACKMOUSEEVENT>() as u32,
+        dwFlags: TME_CANCEL | TME_HOVER | TME_LEAVE,
+        hwndTrack: hwnd,
+        dwHoverTime: 700,
+    };
+    unsafe {
+        let _ = TrackMouseEvent(&mut tracking);
+    }
+}
+
 unsafe extern "system" fn corner_wndproc(hwnd: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
     match msg {
         WM_MOUSEACTIVATE => return LRESULT(MA_NOACTIVATE as isize),
+        WM_MOUSEMOVE if HOVER_ENABLED.load(Ordering::Relaxed) => {
+            if !TRACKING.swap(true, Ordering::Relaxed) {
+                let mut tracking = TRACKMOUSEEVENT {
+                    cbSize: std::mem::size_of::<TRACKMOUSEEVENT>() as u32,
+                    dwFlags: TME_HOVER | TME_LEAVE,
+                    hwndTrack: hwnd,
+                    dwHoverTime: 700,
+                };
+                if unsafe { TrackMouseEvent(&mut tracking) }.is_err() {
+                    TRACKING.store(false, Ordering::Relaxed);
+                }
+            }
+        }
+        WM_MOUSELEAVE => cancel_hover(hwnd),
+        WM_MOUSEHOVER => {
+            // Keep TRACKING set until leave: one activation per entry.
+            if HOVER_ENABLED.load(Ordering::Relaxed) && !PRESSED.load(Ordering::Relaxed) {
+                muelle_shell::launcher::show_desktop();
+            }
+        }
         WM_LBUTTONDOWN => {
+            cancel_hover(hwnd);
             PRESSED.store(true, Ordering::Relaxed);
             // SAFETY: Our own popup window on the UI thread.
             unsafe {

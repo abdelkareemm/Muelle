@@ -821,6 +821,9 @@ impl App {
                 }
             }
         }
+        if let Some(corner) = &self.desktop_corner {
+            corner.set_hover(self.config.desktop_hot_corner && visible);
+        }
         if let Some(corner) = &mut self.desktop_corner
             && let Err(error) = corner.sync(monitor.screen, monitor.scale, visible)
         {
