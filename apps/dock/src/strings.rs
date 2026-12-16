@@ -19,6 +19,10 @@ mod ru;
 mod zh;
 
 pub struct Strings {
+    pub control_center: &'static str,
+    pub window_layout: &'static str,
+    pub window_layouts: [&'static str; 11],
+    pub control_pages: [&'static str; 8],
     pub open: &'static str,
     pub new_window: &'static str,
     pub keep_in_dock: &'static str,

@@ -288,8 +288,8 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
     let open = |id: &str| Some(Outside::Open(id.to_owned()));
     let mut items = main_items(front_name);
     if control_center {
-        items.insert(4, MenuItem::action(CONTROL_CENTER, "Control Center"));
-        items.insert(5, MenuItem::action(WINDOW_LAYOUT, "Window layout"));
+        items.insert(4, MenuItem::action(CONTROL_CENTER, text().control_center));
+        items.insert(5, MenuItem::action(WINDOW_LAYOUT, text().window_layout));
     }
     match below(&items)? {
         WINDOW_LAYOUT => {
@@ -310,7 +310,7 @@ pub(crate) fn show(request: Request, owner: HWND) -> Option<Outside> {
             let rows: Vec<_> = choices
                 .iter()
                 .enumerate()
-                .map(|(i, (name, _))| MenuItem::action(i as u32 + 1, *name))
+                .map(|(i, _)| MenuItem::action(i as u32 + 1, text().window_layouts[i]))
                 .collect();
             if let Some(index) = below(&rows).and_then(|id| id.checked_sub(1))
                 && let Some((_, placement)) = choices.get(index as usize)

@@ -1,6 +1,32 @@
 use super::Strings;
 
 pub(super) const TEXT: Strings = Strings {
+    control_center: "Centro de control",
+    window_layout: "Distribución de ventanas",
+    window_layouts: [
+        "Mitad izquierda",
+        "Mitad derecha",
+        "Mitad superior",
+        "Mitad inferior",
+        "Arriba a la izquierda",
+        "Arriba a la derecha",
+        "Abajo a la izquierda",
+        "Abajo a la derecha",
+        "Centrar",
+        "Maximizar",
+        "Restaurar",
+    ],
+    control_pages: [
+        "Wi-Fi — Configuración de Windows",
+        "Bluetooth — Configuración de Windows",
+        "Modo avión — Configuración de Windows",
+        "Pantalla y brillo — Configuración de Windows",
+        "Luz nocturna — Configuración de Windows",
+        "Notificaciones — Configuración de Windows",
+        "Accesibilidad — Configuración de Windows",
+        "Batería — Configuración de Windows",
+    ],
+
     jump_pinned: "Anclado",
     jump_frequent: "Frecuentes",
     jump_recent: "Recientes",

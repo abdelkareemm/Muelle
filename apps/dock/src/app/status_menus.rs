@@ -139,7 +139,7 @@ pub(super) fn control_center(
         PAGES
             .iter()
             .enumerate()
-            .map(|(i, (label, _))| MenuItem::action(1000 + i as u32, *label)),
+            .map(|(i, (_, _))| MenuItem::action(1000 + i as u32, strings::text().control_pages[i])),
     );
     let Some(command) = menu::show_below(gfx, owner, &items, anchor, look) else {
         return;

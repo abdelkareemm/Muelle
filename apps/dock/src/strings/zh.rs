@@ -1,6 +1,32 @@
 use super::Strings;
 
 pub(super) const TEXT: Strings = Strings {
+    control_center: "Control Center",
+    window_layout: "Window layout",
+    window_layouts: [
+        "Left half",
+        "Right half",
+        "Top half",
+        "Bottom half",
+        "Top left",
+        "Top right",
+        "Bottom left",
+        "Bottom right",
+        "Center",
+        "Maximize",
+        "Restore",
+    ],
+    control_pages: [
+        "Wi-Fi — Windows settings",
+        "Bluetooth — Windows settings",
+        "Airplane mode — Windows settings",
+        "Display and brightness — Windows settings",
+        "Night light — Windows settings",
+        "Notifications — Windows settings",
+        "Accessibility — Windows settings",
+        "Battery — Windows settings",
+    ],
+
     open: "打开",
     new_window: "新建窗口",
     keep_in_dock: "保留在程序坞中",
