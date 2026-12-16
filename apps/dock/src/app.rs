@@ -22,6 +22,7 @@ mod companion;
 pub(crate) use companion::companion_poke;
 mod desktop_stacks;
 mod desktop_switcher;
+mod desktop_widget;
 mod display_apps;
 mod drag;
 mod events;
@@ -959,6 +960,7 @@ pub(crate) struct App {
     mascot: Option<mascot::Mascot>,
     companion: companion::State,
     weather: weather::State,
+    desktop_widget: desktop_widget::State,
     clock: clock::State,
     /// Charging and energy saver at the last power change.
     power_seen: Option<(Option<bool>, bool)>,

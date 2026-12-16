@@ -187,6 +187,7 @@ impl App {
     }
 
     pub(super) fn sync_clock(&mut self) {
+        self.sync_desktop_clock();
         let shown = self.config.dock_clock && self.cards_allowed();
         let Some(stage) = self.stage.as_ref().filter(|_| shown) else {
             self.suspend_clock();
@@ -285,6 +286,9 @@ impl App {
 
     /// A card's window told something: the clock's, or a drag of either.
     pub(super) fn card_event(&mut self, source: HWND, event: usize) -> Result<Option<Outside>> {
+        if self.is_desktop_clock(source) {
+            return self.desktop_clock_event(source, event);
+        }
         let widget = if self
             .clock
             .card

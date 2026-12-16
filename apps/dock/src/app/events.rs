@@ -821,6 +821,12 @@ pub(super) unsafe extern "system" fn wndproc(
     l: LPARAM,
 ) -> LRESULT {
     match msg {
+        WM_TIMER if w.0 == super::desktop_widget::TIMER => {
+            with_app("desktop clock", |app| {
+                app.sync_desktop_clock();
+                Ok(())
+            });
+        }
         super::desktop_stacks::READY => {
             super::desktop_stacks::ready();
         }
