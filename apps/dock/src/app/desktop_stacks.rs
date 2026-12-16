@@ -118,7 +118,10 @@ pub(super) fn ready() {
     };
     let mut enabled = false;
     with_app("desktop stacks", |app| {
-        enabled = app.config.desktop_stacks && !app.menu_open;
+        enabled = app.config.desktop_stacks
+            && app.config.desktop_experience
+            && !crate::recovery::desktop_expansion_disabled()
+            && !app.menu_open;
         if enabled {
             app.menu_open = true;
             app.suspend_companion();
